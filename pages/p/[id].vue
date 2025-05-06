@@ -64,7 +64,7 @@
                 <v-spacer></v-spacer>
     
                 <v-list class="text-center mx-auto mt-15" style="background-color: white !important; width:40px; border-radius: 150px; padding:0" >
-                    <v-list-item class="pa-0 ma-0">
+                    <v-list-item class="pa-0 ma-0" >
                         <v-img 
                             class="mx-auto"
                             src="~/assets/lang/eng.png"
@@ -72,13 +72,17 @@
                             width="35px"
                             height="35px"
                             @click="setLocale(`en`)"
+
+                            style="cursor:pointer"
                         />
                     </v-list-item>
-                    <v-list-item class="pa-0 ma-0">
+                    <v-list-item class="pa-0 ma-0" >
                         <v-img
                             class="mx-auto"
                             src="~/assets/lang/deu.png"
                             alt="Deu"
+                            style="cursor:pointer"
+
                             width="35px"
                             height="35px"
                             @click="setLocale(`de`)"

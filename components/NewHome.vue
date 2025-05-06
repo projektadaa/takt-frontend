@@ -17,7 +17,7 @@
                         Learn more about this prototype, about ADAA and our purpose.
                     </p>
                     <p class="text-right">
-                        <v-btn  color="#e3e3e3" variant="flat" >Learn More</v-btn>
+                        <v-btn  color="#e3e3e3" variant="flat" @click="router.push(`/p/current-location/about`)">Learn More</v-btn>
                     </p>
                 </v-col>
                 <v-col cols="12" md="3" class="text-center">
@@ -44,7 +44,7 @@
                 This site is a prototype for change - explore its story
             </p>
             <p class="text-right">
-                <v-btn  color="#e3e3e3" variant="flat" >
+                <v-btn @click="router.push(`/p/current-location/proto-site`)" color="#e3e3e3" variant="flat" >
                     Learn More
                 </v-btn>
             </p>
@@ -72,7 +72,7 @@
                 and tell us about Kimiko!
             </p>
             <p class="text-right">
-                <v-btn  color="#e3e3e3" variant="flat" >
+                <v-btn @click="router.push(`/p/current-location/take-part`)" color="#e3e3e3" variant="flat" >
                     Learn More
                 </v-btn>
             </p>
@@ -98,7 +98,7 @@
                 change.
             </p>
             <p class="text-right">
-                <v-btn  color="#e3e3e3" variant="flat" >
+                <v-btn @click="router.push(`/p/current-location/projects`)" color="#e3e3e3" variant="flat" >
                     Learn More
                 </v-btn>
             </p>
@@ -124,7 +124,7 @@
                     fun going green.
                 </p>
                 <p class="text-right">
-                    <v-btn  color="#e3e3e3" variant="flat" >
+                    <v-btn @click="router.push(`/p/current-location/games`)" color="#e3e3e3" variant="flat" >
                         Learn More
                     </v-btn>
                 </p>
@@ -142,3 +142,6 @@
         </v-col>
     </v-row>
 </template>
+<script setup>
+const router = useRouter()
+</script>
