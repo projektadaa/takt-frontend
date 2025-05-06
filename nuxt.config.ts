@@ -1,5 +1,3 @@
-
-
 async function getLocations() {
   const response = await fetch("https://armn.takt.city/items/locations?fields=id,title,url",
     {

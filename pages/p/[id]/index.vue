@@ -1,0 +1,3 @@
+<template>
+    <NewHome></NewHome>
+</template>

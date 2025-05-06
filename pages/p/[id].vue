@@ -4,9 +4,7 @@
       <!-- Top Navigation -->
         <v-app-bar color="amber-lighten-1" flat>
             <v-toolbar-title >
-                <h1 class="text-h4 text-dark font-weight-bold " >
-                What Could I Do To Help My City Become Climate Neutral?
-                </h1>
+              <v-btn @click="router.go(-1)" class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>Back</v-btn>
             </v-toolbar-title>
             <v-btn class="mr-10" >
                 <v-img src="~/assets/logo.png" container width="100px"/>
@@ -15,16 +13,8 @@
   
       <!-- Main Content -->
         <v-main>
-
-            <v-container>
-                <NewHome v-if="active == `home`"></NewHome>
-                <Game  v-if="active == `games`" @playAudio="playAudio" :games="games" id="games"></Game>
-                <Participate  v-if="active == `take-part`" @playAudio="playAudio" :participations="participate" id="participate"></Participate>
-                <Survey  v-if="active == `survey`" @playAudio="playAudio" :questions="questions" id="survey"></Survey>
-                <Projects v-if="active == `projects`" @playAudio="(a) => $emit('playAudio', a)" :projects="projects"></Projects>
-                
-                <!-- Right Navigation -->
-        
+            <v-container fluid class="px-15">
+              <NuxtPage></NuxtPage>
             </v-container>
             <v-navigation-drawer 
                 location="right" 
@@ -35,42 +25,41 @@
                 style="border:0px"
             >
                 <v-list nav density="compact">
-                    <v-list-item :class="active == `home` ?  `active`: ``">
-                    <v-btn variant="plain" @click="active=`home`">
+                    <v-list-item :class="active == `p-id` ?  `active`: ``">
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location`)">
                         Home
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active == `about` ?  `active`: ``">
-                    <v-btn  variant="plain" @click="active=`about`">
+                    <v-list-item :class="active.indexOf(`p-id-about`) > -1 ? `active`: ``">
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/about`)">
                         About
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active == `proto-site` ?  `active`: ``">
-                    <v-btn  variant="plain" @click="active=`proto-site`">
+                    <v-list-item :class="active.indexOf(`p-id-proto-site`) > -1  ?  `active`: ``">
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/proto-site`)">
                         Proto-Site
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active == `take-part` ?  `active`: ``">
-                    <v-btn  variant="plain" @click="active=`take-part`">
+                    <v-list-item :class="active.indexOf(`p-id-take-part`) > -1 || active.indexOf(`p-id-survey`) > -1 || active.indexOf(`p-id-participate`) > -1 ?  `active`: ``">
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/take-part`)">
                         Take Part
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active == `projects` ?  `active`: ``">
-                    <v-btn  variant="plain" @click="active=`projects`">
+                    <v-list-item :class="active.indexOf(`p-id-projects`) > -1  ?  `active`: ``">
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/projects`)">
                         Projects
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active == `games` ?  `active`: ``"> 
-                    <v-btn  variant="plain" @click="active=`games`">
+                    <v-list-item :class="active.indexOf(`p-id-games`) > -1 ?  `active`: ``"> 
+                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/games`)">
                         Games
                     </v-btn>
-                    </v-list-item >
-                    
+                    </v-list-item>
                 </v-list>
                 <v-spacer></v-spacer>
     
@@ -82,6 +71,7 @@
                             alt="English"
                             width="35px"
                             height="35px"
+                            @click="setLocale(`en`)"
                         />
                     </v-list-item>
                     <v-list-item class="pa-0 ma-0">
@@ -91,6 +81,8 @@
                             alt="Deu"
                             width="35px"
                             height="35px"
+                            @click="setLocale(`de`)"
+
                             />
                     </v-list-item>
                 </v-list>
@@ -100,24 +92,37 @@
 </template>
 
 <script>
+// import { usePanelStore } from '~/stores/location'
 export default {
-name: 'ClimateActionPage',
-data() {
-    return {
-        active: "home"
-    // Add any reactive data here
-    }
-},
-methods: {
-    // Add methods here if needed
-}
+  name: 'ClimateActionPage',
+  
+  setup() { 
+    const route = useRoute()
+    const router = useRouter()
+    const { setLocale, locale } = useI18n()
+    const active = computed(() =>  route.name)
+    // // Get the store instance
+  //  const panelStore = usePanelStore()
+
+  //   // // Access any properties or methods
+  //   const { loading, panel, loadLocation } = panelStore
+  // ,loading, panel, loadLocation
+    return { route, router, setLocale, locale, active}
+  },
+  mounted() {
+    // this.loadLocation()
+    console.log(this.route)
+  },
+  methods: {
+      // Add methods here if needed
+  }
 }
 </script>
 <style>
 /* Background styling - matching the exact amber tone from the image */
 .page-background {
   min-height: 100vh;
-  background: linear-gradient(180deg, #FFC471 0%, #FFC36D 100%);
+  background: linear-gradient(254.21deg, #FCB34A -1.16%, #F8F5F6 195.68%);
   background-size: cover;
   background-attachment: fixed;
 }
@@ -134,7 +139,7 @@ methods: {
 
 /* Fix the navigation button styling */
 .nav-button {
-  color: #2C2C2C !important;
+  color: #264D5F !important;
   font-weight: 600 !important;
   padding: 0 24px !important;
 }
@@ -144,7 +149,7 @@ methods: {
 }
 
 .text-dark {
-  color: #2C2C2C !important;
+  color: #264D5F !important;
 }
 
 .fixed-nav {
@@ -213,11 +218,18 @@ methods: {
     background:white !important;
     border-top-left-radius: 250px !important;
     border-bottom-left-radius: 250px !important;
-    font-weight: bolder !important;
+    font-weight: bold !important;
+    font-family: "Inter";
+    right:-7px
 }
+
 .v-btn { 
   text-transform: none !important;
 
+}
+.active .v-btn__content { 
+  font-weight: bold;
+  color:#140D07 !important;
 }
 /* Ensure text in cards is dark and readable */
 .v-card-text {

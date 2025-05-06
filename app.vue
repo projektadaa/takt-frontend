@@ -1,47 +1,61 @@
 <script setup></script>
 <template>
-  <v-app >
-    <NuxtPage ></NuxtPage>
+  <v-app style="background: linear-gradient(254.21deg, #FCB34A -1.16%, #F8F5F6 195.68%)">
+    <NuxtPage></NuxtPage>
   </v-app>
 </template>
 
 <style>
 @font-face {
-    font-family: 'Futura';
-    src:  url('@/assets/font/futura_light_bt.ttf') format('truetype');
+    font-family: 'Inter';
+    src:  url('@/assets/font/Inter.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
-h1,h2,h3 { 
-  color:#374151;
-  font-weight:400 !important;
+h1,h2,h3, h4 { 
+  color:#264D5F;
+  font-weight:600 ;
 }
+h1 { font-weight: 400 !important;}
 html { 
   overflow: hidden;
-  font-family: 'Futura';
+  font-family: 'Inter';
 }
  /* ===== Scrollbar CSS ===== */
   /* Firefox */
+
+
   * {
-    scrollbar-width: thin;
-    scrollbar-color: #00000075 #fcb349;
-  }
+  --sb-track-color: #F8F5F650;
+  --sb-thumb-color: #B1BCC0;
+  --sb-size: 10px;
+}
 
-  /* Chrome, Edge, and Safari */
-  *::-webkit-scrollbar {
-    width: 10px;
-  }
+*::-webkit-scrollbar {
+  width: var(--sb-size);
+  height:calc(var(--sb-size) - 0px)
+}
 
-  *::-webkit-scrollbar-track {
-    background: #fcb34975;
-  }
+*::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 24px;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  background-clip: padding-box;
+}
 
-  *::-webkit-scrollbar-thumb {
-    background-color: #fcb349;
-    border-radius: 10px;
-    border: 3px solid #ffffff;
-  }
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 24px;
+  
+}
 
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
 
   .fill-min-height {
     min-height: calc(100vh - 64px);

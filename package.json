@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "author": {
-    "name":"Marcus Teixeira",
+    "name": "Marcus Teixeira",
     "email": "mteixeira@soultech.solutions"
   },
   "scripts": {
@@ -14,13 +14,13 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxtjs/i18n": "^8.3.1",
-    "nuxt": "^3.10.3",
+    "@nuxtjs/i18n": "^9.5.4",
+    "nuxt": "^3.17.2",
     "vue": "^3.4.19",
     "vue-router": "^4.3.0",
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
-    "vuetify-nuxt-module": "^0.12.0"
+    "vuetify-nuxt-module": "^0.18.6"
   }
 }

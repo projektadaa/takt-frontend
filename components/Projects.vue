@@ -1,87 +1,46 @@
 <template>
-    <v-row class="fill-min-height">
-        <v-col id="projects" cols="10" class="d-flex align-center pa-0">
-            <v-slide-group v-model="model" class="mt-10"  active-class="success" show-arrows>
-                <v-slide-group-item v-for="projects_id  in projects" :key="projects_id.projects_id">
-                    <div class=" project mx-4   d-flex align-start justify-center">
-                        <v-row>
-                            <v-col cols="12" class="text-center">
-                                <v-img class="mx-auto mt-3" width="80%" contain height="250px"
-                                    style="border-top-left-radius:0px" :src="`https://armn.takt.city/assets/${projects_id.image}`" />                                
-                            </v-col>
-                            <v-col cols="12" class="px-10">
-                                <p class="yellowTakt">{{ projects_id.location }}</p>
-                                <p class="yellowTakt">{{ projects_id.location_description }}</p>
-                                <h1 class="white">{{ projects_id.title }}</h1>
-                                <h4>{{ projects_id.subtitle }}</h4>
-                                <p> {{ projects_id.description }} </p>
-                                <v-btn variant="text" v-if="projects_id.audio" @click="$emit(`playAudio`, projects_id.audio)" class="px-0 mt-5" size="sm">
-                                    <v-icon color="white" size="x-large">mdi-volume-high </v-icon>
-                                </v-btn>
-                               
-                                <v-img width="80px" class="mx-auto" :src="`https://armn.takt.city/assets/${projects_id.qrcode}`" />
-                            </v-col>
-                        </v-row>
-                    </div>
-                </v-slide-group-item>
-            </v-slide-group>
+    <h1 class="text-center mb-10">Projects in which <b>YOU</b> can participate</h1>
+    <v-row style="max-height:80vh; overflow: auto;">
+        <v-col id="projects" cols="4" v-for="projects_id  in projects" :key="projects_id.projects_id" >
+            <v-card class="rounded-xl" width="100%">
+                <v-card-title>
+                    <v-img class="mx-auto rounded-xl mb-4" width="100%"  cover height="250px"
+                   :src="`https://armn.takt.city/assets/${projects_id.image}`" />                                
+                    <h4 >{{ projects_id.title }}</h4>
+                </v-card-title>
+                <v-card-text>
+                    <p style="min-height:40px">Where? {{ projects_id.location }}</p>
+                    <!-- <p >{{ projects_id.location_description }}</p> -->
+                    
+                    <!-- <h4>{{ projects_id.subtitle }}</h4> -->
+                    <!-- <p> {{ projects_id.description }} </p> -->
+                     <p class="text-right">
+                    <v-btn  color="#E3E3E3" class="px-2" variant="flat" >
+                        Show More
+                        <v-icon  size="x-large">mdi-chevron-down</v-icon>
+                    </v-btn>
+                    
+                     </p>
+                 
+                    <!-- <v-img width="80px" class="mx-auto" :src="`https://armn.takt.city/assets/${projects_id.qrcode}`" /> -->
+                </v-card-text>
+            </v-card>
+                   
+              
         </v-col>
-        <v-col cols="2" class="d-flex align-center justify-center flex-column pa-0">
-            <div class="w-100">
-                <div class="question mx-auto">
-                    <p>{{$t(`knowMoreAbout`)}}</p>
-                </div>
-                <v-img :src="semminar" width="350px" cover style="border-bottom:1px dashed #00000070;" />
-            </div>
-        </v-col>
+        
     </v-row>
 </template>
 <style scoped>
-h1 {
-    color: white;
-}
-
-.project {
-    border-radius: 45px;
-    width: 700px;
-    height: 700px;
-    background-color: #374151;
-    color: white
-}
-
-.question {
-    background-color: #374151;
-    padding: 15px 10px;
-    position: relative;
-}
-
-.question::before {
-    content: '';
-    position: absolute;
-    z-index: 999;
-    border-left: 1.3px solid #374151;
-    width: 18px;
-    height: 18px;
-    transform: rotateY(0deg) rotate(-45deg);
-    right: 30px;
-    background-color: #374151;
-    border-bottom: 1.3px solid #374151;
-    bottom: -9px;
-}
-
-.question span {
-    color: white;
-    font-size: 12px;
-}
-
-.question p {
-    background-color: white;
-    padding: 5px;
+p { 
+    color:#688C9C
 }
 </style>
 <script setup>
-import semminar from '@/assets/semminar.gif';
-const model = ref(0)
-const props = defineProps(['projects'])
+    // Get the store instance
+    const panelStore = usePanelStore()
+
+    // Access any properties or methods
+    const {  projects} = panelStore
 
 </script>

@@ -1,14 +1,6 @@
-<template>
-    <v-row  class="fill-min-height">
-            <v-col cols="2" class="d-flex align-center justify-center flex-column pa-0">
-                <div>
-                    <div class="question">
-                        
-                        <p>{{ $t('howToParticipate') }}</p>
-                    </div>
-                    <v-img :src="questions" width="250px"  style="border-bottom:1px dashed #00000070;" />
-                </div>
-            </v-col>
+<template>  
+    <h1>{{ $t('yourVoiceMatters') }}</h1>
+            <v-row>
             <v-col cols="10" class="d-flex align-center pa-0">
                 <v-slide-group
                 v-model="model"

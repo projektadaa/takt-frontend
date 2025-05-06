@@ -1,0 +1,110 @@
+// stores/panelStore.js
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+
+export const usePanelStore = defineStore('panel', () => {
+  const route = useRoute()
+  const { locale } = useI18n()
+  
+  const loading = ref(false)
+  const panel = ref({
+    title: "", 
+    projects: [], 
+    games: [], 
+    participate: [],
+    questions: [], 
+    translations: []
+  })
+  
+  
+  const description = computed(() => { 
+    const lang = panel.value.translations?.find((el) => el.languages_code === locale.value)
+    return lang?.description
+  })
+
+  const games = computed(() => { 
+    const games = panel.value.games.map((el) => {
+      let columns = el.games_id.columns.map(c => { 
+        return {...c.translations.find(a => a.languages_code === locale.value)}
+      })
+      return { 
+        ...el.games_id.translations.find(e => e.languages_code === locale.value), 
+        columns 
+      }
+    })
+    return games
+  })
+
+  const projects = computed(() => { 
+    const projects = panel.value.projects.map((el) => {
+      return { 
+        ...el.projects_id.translations.find(e => e.languages_code === locale.value), 
+        image: el.projects_id.image, 
+        qrcode: el.projects_id.qrcode
+      }
+    })
+    return projects
+  })
+
+  const participate = computed(() => { 
+    const participate = panel.value.participate.map((el) => {
+      return { 
+        ...el.participate_id.translations.find(e => e.languages_code === locale.value), 
+        image: el.participate_id.image, 
+        qrcode: el.participate_id.qrcode
+      }
+    })
+    return participate
+  })
+
+  const questions = computed(() => { 
+    const questions = panel.value.questions.map((el) => { 
+      return { 
+        ...el.questions_id.translations.find(e => e.languages_code === locale.value), 
+        answers: el.questions_id.answers.map(a => { 
+          return {...a.translations.find(t => t.languages_code === locale.value)}
+        })
+      }
+    })
+    return questions
+  })
+
+  const loadLocation = async () => {
+    loading.value = true
+    let url = route.params.id ? route.params.id : "current-location"
+    let fields = "*,translations.*,"
+    fields += "projects.projects_id.*,projects.projects_id.translations.*,"
+    fields += "participate.participate_id.*,participate.participate_id.translations.*,"
+    fields += "questions.questions_id.*,questions.questions_id.translations.*,questions.questions_id.answers.*,questions.questions_id.answers.translations.*,"
+    fields += "games.games_id.*,games.games_id.translations.*,games.games_id.columns.*,games.games_id.columns.translations.*"
+    
+    try {
+      const { data } = await $fetch(
+        'https://armn.takt.city/items/locations?fields='+ fields +'&filter[url][_eq]='+ url,
+        {
+          headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        }
+      )
+      
+      if (data[0]) panel.value = data[0]
+    } catch (error) {
+      console.error('Error loading location data:', error)
+    } finally {
+      setTimeout(() => { loading.value = false }, 3000)
+    }
+  }
+
+  return {
+    loading,
+    panel,
+    active,
+    description,
+    games,
+    projects,
+    participate,
+    questions,
+    loadLocation
+  }
+})

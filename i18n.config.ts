@@ -10,6 +10,7 @@ export default defineI18nConfig(() => ({
         Games: "Games",
         Location: "Location",
         Projects: "Projects",
+        yourVoiceMatters: "Your Voice Matters",
 
         //HOME 
         taktDescriptionLine1: "Revolutionizing Public Engagement Services:",
@@ -39,7 +40,7 @@ export default defineI18nConfig(() => ({
         Games: "Spiele",
         Location: "Standort",
         Projects: "Projekte",
-
+        yourVoiceMatters: "Your Voice Matters",
         //HOME 
         // taktDescriptionLine1: "Revolutionierung Öffentlichkeit Beteiligungsdienste:",
         // taktDescriptionLine2: "Partizipation zu den Menschen bringen, auch unterwegs.",
