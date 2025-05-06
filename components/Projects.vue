@@ -11,7 +11,6 @@
                 <v-card-text>
                     <p style="min-height:40px">Where? {{ projects_id.location }}</p>
                     <!-- <p >{{ projects_id.location_description }}</p> -->
-                    
                     <!-- <h4>{{ projects_id.subtitle }}</h4> -->
                     <!-- <p> {{ projects_id.description }} </p> -->
                      <p class="text-right">
@@ -37,10 +36,12 @@ p {
 }
 </style>
 <script setup>
+import { usePanelStore } from '~/stores/location';
     // Get the store instance
-    const panelStore = usePanelStore()
+const panelStore = usePanelStore()
 
-    // Access any properties or methods
-    const {  projects} = panelStore
-
+// Access any properties or methods
+const {  projects } = panelStore
+onMounted(() => { 
+})
 </script>

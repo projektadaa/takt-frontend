@@ -10,7 +10,7 @@ export default defineI18nConfig(() => ({
         Games: "Games",
         Location: "Location",
         Projects: "Projects",
-        yourVoiceMatters: "Your Voice Matters",
+       
 
         //HOME 
         taktDescriptionLine1: "Revolutionizing Public Engagement Services:",
@@ -30,7 +30,9 @@ export default defineI18nConfig(() => ({
         dragAndDropLine2: "from left to right",
         wrongAnswer: "Ops wrong answer, please try again!",
         Reset: "Reset",
-        Next: "Next"
+        Next: "Next",
+        
+        yourVoiceMatters: "Your Voice Matters",
       },
       de: {
         //MENU

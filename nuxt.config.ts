@@ -28,7 +28,7 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1, user-scalable=0',
     }
   },
-  modules: ['vuetify-nuxt-module', "@nuxtjs/i18n"],
+  modules: ['vuetify-nuxt-module', "@nuxtjs/i18n", '@pinia/nuxt'],
   i18n: {
     vueI18n: './i18n.config.ts' // if you are using custom path, default
    },

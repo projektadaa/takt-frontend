@@ -39,8 +39,7 @@ export const usePanelStore = defineStore('panel', () => {
 
   const projects = computed(() => { 
     const projects = panel.value.projects.map((el) => {
-      return { 
-        ...el.projects_id.translations.find(e => e.languages_code === locale.value), 
+      return { ...el.projects_id.translations.find(e => locale.value.indexOf(e.languages_code) > -1), 
         image: el.projects_id.image, 
         qrcode: el.projects_id.qrcode
       }
@@ -99,7 +98,6 @@ export const usePanelStore = defineStore('panel', () => {
   return {
     loading,
     panel,
-    active,
     description,
     games,
     projects,

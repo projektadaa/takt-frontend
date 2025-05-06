@@ -92,7 +92,7 @@
 </template>
 
 <script>
-// import { usePanelStore } from '~/stores/location'
+import { usePanelStore } from '~/stores/location'
 export default {
   name: 'ClimateActionPage',
   
@@ -101,20 +101,16 @@ export default {
     const router = useRouter()
     const { setLocale, locale } = useI18n()
     const active = computed(() =>  route.name)
-    // // Get the store instance
-  //  const panelStore = usePanelStore()
+   const panelStore = usePanelStore()
 
-  //   // // Access any properties or methods
-  //   const { loading, panel, loadLocation } = panelStore
-  // ,loading, panel, loadLocation
-    return { route, router, setLocale, locale, active}
+    const { loading, panel, loadLocation } = panelStore
+
+    return { route, router, setLocale, locale, active, loading, panel, loadLocation}
   },
   mounted() {
-    // this.loadLocation()
-    console.log(this.route)
+    this.loadLocation()
   },
   methods: {
-      // Add methods here if needed
   }
 }
 </script>
