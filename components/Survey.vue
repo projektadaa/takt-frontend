@@ -37,7 +37,7 @@
                                     {{ a.answer }}
                                 </v-btn>
                             </v-col>
-                            <v-col cols="12" class="d-flex justify-space-between">
+                            <v-col cols="12" class="px-10 d-flex justify-space-between">
                                 <v-btn class="rounded-xl" variant="flat" color="white" style="color:#264D5F">
                                     Previous Question
                                 </v-btn>
@@ -108,7 +108,7 @@ const { questions } = panelStore
 
 const choiceAnswer = (answer) => { 
     registerVote(answer)
-    rotateAachen(90)
+    // rotateAachen(90)
     console.log()
     if (model.value == (props.questions.length-1)) model.value = 0
     else model.value++

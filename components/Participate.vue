@@ -1,43 +1,25 @@
 <template>  
-    <h1>{{ $t('yourVoiceMatters') }}</h1>
-            <v-row>
-            <v-col cols="10" class="d-flex align-center pa-0">
-                <v-slide-group
-                v-model="model"
-                class="pa-4"
-                active-class="success"
-                show-arrows
-                >
-                    <v-slide-group-item
-                        v-for="participate_id  in participations"
-                        :key="participate_id.participate_id"
-                    >
-                        <div class="project mx-4 d-flex align-start justify-center">
-                            <v-row>
-                                <v-col cols="12" class=" text-center" >
-                                    <v-img class="mx-auto mt-3 rounded-lg" width="80%" contain height="250px"
-                                       :src="`https://armn.takt.city/assets/${participate_id.image}`" />                                
-                                </v-col>
-                                <v-col cols="12" class="px-10">
-                                    <p class="yellowTakt">{{ participate_id.location }}</p>
-                                    <p class="yellowTakt">{{ participate_id.location_description }}</p>
-                                    <h1>{{participate_id.title}}</h1>
-                                    <h4>{{participate_id.subtitle}}</h4>
-                                    <p>{{ participate_id.description }}</p>
-                                    <v-btn variant="text" class="px-0" size="sm" v-if="participate_id.audio" @click="$emit(`playAudio`, participate_id.audio)">
-                                        <v-icon color="black" size="x-large">mdi-volume-high </v-icon>
-                                    </v-btn>
-                               
-                                  
-                                    <v-img width="80px" class="mx-auto" :src="`https://armn.takt.city/assets/${participate_id.qrcode}`" />
-
-                                </v-col>
-                            </v-row>
-                        </div>
-                    </v-slide-group-item>
-                </v-slide-group>
-            </v-col>
-        </v-row>
+    <h1 class="text-center  mb-10">{{ $t('yourVoiceMatters') }}</h1>
+    <v-row style="max-height:80vh; overflow: auto;">
+        <v-col id="projects" cols="4" v-for="(participate_id, index)  in participate" :key="participate_id.id" >
+            <v-card class="rounded-xl" width="100%" @click="selectedIndex=index; showProjectDetail=true" >    
+                <v-card-title>
+                    <v-img class="mx-auto rounded-xl mb-4" width="100%"  cover height="250px"
+                        :src="`https://armn.takt.city/assets/${participate_id.image}`" />                                
+                    <h4 >{{ participate_id.title }}</h4>
+                </v-card-title>
+                <v-card-text>
+                    <p style="min-height:40px">Where? {{ participate_id.location }}</p>
+                    <p class="text-right">
+                        <v-btn color="#E3E3E3" class="px-2" variant="flat" >
+                            Show More
+                            <v-icon  size="x-large">mdi-chevron-down</v-icon>
+                        </v-btn>
+                    </p>
+                </v-card-text>
+            </v-card>
+        </v-col>
+    </v-row>
 </template>
 <style scoped>
 .project { 
@@ -78,9 +60,10 @@
 }
 </style>
 <script setup>
-import questions from '@/assets/questions.gif';
-
-const props = defineProps(['participations'])
-const model = ref(0)
+import { usePanelStore } from '~/stores/location';
+// Get the store instance
+const panelStore = usePanelStore()
+const selectedIndex = ref(0)
+const { participate } = panelStore
 
 </script>
