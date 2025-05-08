@@ -8,42 +8,64 @@
                 hide-delimiters
                 direction="vertical"
                 >
+                    <v-carousel-item class="text-center">
+                        <h1 class="mt-15">How Can You Help?</h1>
+                        <h2>Your Feedback Drives Real Change, Get Involved Today!</h2>
+                        <v-btn 
+                            class="start-button px-15 mt-10"
+                            color="#264D5F"
+                            size="x-large"
+                            rounded
+                            @click="model++"
+                            dark>Let`s Start
+                        </v-btn>
+                    </v-carousel-item>
                     <v-carousel-item
                         v-for="(p,i) in questions"
                         :key="p.questions_id"
                     >
-                        <div class="project my-15 pa-15 pt-0  d-flex align-center justify-center flex-column">
-                            <h1 class="text-center mb-15">{{i+1}}. {{ p.question }}  
-                                <v-btn variant="text" v-if="p.audio !== null" @click="$emit(`playAudio`, p.audio)" class="px-0" size="sm">
-                                    <v-icon color="#374151" size="lg">mdi-volume-high </v-icon>
+                        <v-row >
+                            <v-col cols="12" class="px-10" >
+                                <h1 class="mt-15 font-weight-bold">{{i+1}}. {{ p.question }}  
+                                    <v-btn variant="text" v-if="p.audio !== null" @click="$emit(`playAudio`, p.audio)" class="px-0" size="sm">
+                                        <v-icon color="#374151" size="lg">mdi-volume-high </v-icon>
+                                    </v-btn>
+                                </h1>
+                            </v-col>
+                            <v-col cols="12" class="d-flex flex-column px-10 ">
+                                <v-btn class="rounded-xl d-flex justify-start w-100 my-2" size="x-large" variant="outlined" color="black" @click="choiceAnswer(a.id)" v-for="a in p.answers">
+                                    {{ a.answer }}
                                 </v-btn>
-                            </h1>
-                         
-                            <div class="text-center mt-5">
-                                <v-btn variant="flat" color="#374151" style="border-radius:5px; min-width:200px; margin:15px; color:white; padding:10px" @click="choiceAnswer(a.id)" v-for="a in p.answers">{{ a.answer }}</v-btn>
-                            </div>
-                        </div>
+                            </v-col>
+                            <v-col cols="12" class="d-flex justify-space-between">
+                                <v-btn class="rounded-xl" variant="flat" color="white" style="color:#264D5F">
+                                    Previous Question
+                                </v-btn>
+
+                                <v-btn class="rounded-xl" variant="flat" color="#264D5F" style="color:white">
+                                    Next Question
+                                </v-btn>
+                            </v-col>
+                        </v-row>
                     </v-carousel-item>
                 </v-carousel>
-            </v-col>
-          
-            <v-col cols="9" class="text-center pb-0 mb-0 " style="z-index:3;margin-top:-345px;max-height:350px; overflow: hidden;">
-                <img ref="circularAachen" class="mx-auto " style="object-fit: cover; object-position: bottom; width:1200px" cover :src="circularAachenPng" ></img>
             </v-col>
         </v-row>
 </template>
 <style scoped>
-
+h1,h2 {
+    color:black;
+}
 .btnAnswer { 
     background-color:#374151;
     color:white !important;
 }
-.project { 
-    border-radius: 10000px;
-    width:800px;
-    height:800px;
-    background-color:white;
+.start-button {
+  font-size: 1.5rem;
+  text-transform: none;
+  letter-spacing: 0.5px;
 }
+
 .question {
     background-color: #374151;
     padding:15px 10px;
@@ -73,15 +95,16 @@
 }
 </style>
 <script setup>
+import { usePanelStore } from '~/stores/location';
 
-import job_offers from '@/assets/job_offers.gif';
-import circularAachenPng from '@/assets/Circular aachen.png';
 const model = ref(0)
 const startAt = ref(0)
 const timer = ref(null)
 const circularAachen = ref(null)
-const props = defineProps(['questions'])
+    // Get the store instance
+const panelStore = usePanelStore()
 
+const { questions } = panelStore
 
 const choiceAnswer = (answer) => { 
     registerVote(answer)
