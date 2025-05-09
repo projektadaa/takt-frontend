@@ -20,6 +20,30 @@
                             dark>Let`s Start
                         </v-btn>
                     </v-carousel-item>
+                    <v-carousel-item> 
+                        <v-row>
+                            <v-col cols="12" class="px-10" >
+                                <h1 class="mt-15 font-weight-bold">Demographics And Accessibility Questionnaire</h1>
+                                
+                            </v-col>
+                            <v-col cols="12" class="d-flex flex-column px-10 ">
+                                <v-list style="background:transparent;" >
+                                    <v-list-item class="rounded-xl my-5" @click="a == selectedAge? selectedAge=null : selectedAge=a" :value="a" style=" border:1px solid black;"    v-for="a in age">
+                                        {{ a }}
+                                    </v-list-item>
+                                </v-list>
+
+                            </v-col>
+                            <v-col class="d-flex justify-space-between pa-10" v-if="selectedAge">
+                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
+                                    Previous Question
+                                </v-btn>
+                                <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
+                                    Next Question
+                                </v-btn>
+                            </v-col>
+                        </v-row>
+                    </v-carousel-item>
                     <v-carousel-item
                         v-for="(p,i) in questions"
                         :key="p.questions_id"
@@ -37,12 +61,19 @@
                                     {{ a.answer }}
                                 </v-btn>
                             </v-col>
-                            <v-col cols="12" class="px-10 d-flex justify-space-between">
-                                <v-btn class="rounded-xl" variant="flat" color="white" style="color:#264D5F">
+                            <v-col class="d-flex justify-space-between px-10">
+                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
                                     Previous Question
                                 </v-btn>
-
-                                <v-btn class="rounded-xl" variant="flat" color="#264D5F" style="color:white">
+                                <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
+                                    Next Question
+                                </v-btn>
+                            </v-col>
+                            <v-col class="d-flex justify-space-between pa-0">
+                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
+                                    Previous Question
+                                </v-btn>
+                                <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
                                     Next Question
                                 </v-btn>
                             </v-col>
@@ -50,6 +81,7 @@
                     </v-carousel-item>
                 </v-carousel>
             </v-col>
+       
         </v-row>
 </template>
 <style scoped>
@@ -99,8 +131,8 @@ import { usePanelStore } from '~/stores/location';
 
 const model = ref(0)
 const startAt = ref(0)
-const timer = ref(null)
-const circularAachen = ref(null)
+const age = ['Under 18', '18 - 34', '35 - 54', 'above 55', 'prefer not to say']
+const selectedAge = ref(null)
     // Get the store instance
 const panelStore = usePanelStore()
 
