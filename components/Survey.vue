@@ -34,12 +34,10 @@
                                 </v-list>
 
                             </v-col>
-                            <v-col class="d-flex justify-space-between pa-10" v-if="selectedAge">
-                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
-                                    Previous Question
-                                </v-btn>
+                            <v-col class="d-flex justify-end px-10" v-if="selectedAge">
+                
                                 <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
-                                    Next Question
+                                    Next
                                 </v-btn>
                             </v-col>
                         </v-row>
@@ -61,22 +59,15 @@
                                     {{ a.answer }}
                                 </v-btn>
                             </v-col>
-                            <v-col class="d-flex justify-space-between px-10">
-                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
+                            <v-col cols="12" class="d-flex justify-space-between px-10">
+                                <v-btn class="rounded-xl" size="x-large" @click="model > 0 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
                                     Previous Question
                                 </v-btn>
                                 <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
                                     Next Question
                                 </v-btn>
                             </v-col>
-                            <v-col class="d-flex justify-space-between pa-0">
-                                <v-btn class="rounded-xl" size="x-large" @click="model == 1 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
-                                    Previous Question
-                                </v-btn>
-                                <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
-                                    Next Question
-                                </v-btn>
-                            </v-col>
+                     
                         </v-row>
                     </v-carousel-item>
                 </v-carousel>
