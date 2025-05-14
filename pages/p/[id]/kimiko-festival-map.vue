@@ -13,15 +13,14 @@
                     <v-row>
                         <v-col cols="9" style="background-color:white;" class="rounded-xl">
                             <v-img contain  class="my-10" height="510px" src="~/assets/kimiko-festival.jpg">
-                                <v-expansion-panels class="w-25">
-                                    <v-expansion-panel>
-                                        <v-expansion-panel-title :collapse-icon="``">
+                                <v-expansion-panels class="w-25" >
+                                    <v-expansion-panel style="background: transparent; left:210px; top:250px;" elevation="0" :v-slot:default="{ isSelected }" >
+                                        <v-expansion-panel-title :collapse-icon="``" :expand-icon="``">
                                             <v-icon size="x-large" color="blue">mdi-map-marker</v-icon>
-                                            Location 1
+                                            Location 1 
                                         </v-expansion-panel-title>
-                                        <v-expansion-panel-text>
+                                        <v-expansion-panel-text style="background: white;">
                                             <p>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum </p>
-
                                         </v-expansion-panel-text>
                                     </v-expansion-panel>    
                                 </v-expansion-panels>
