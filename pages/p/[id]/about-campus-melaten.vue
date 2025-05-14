@@ -76,6 +76,11 @@ const days = [
 </script>
 
 <style scoped>
+.v-row .v-col {
+  display: flex;
+  align-items: stretch;
+}
+
 .selected { 
   background-color:white;
 }

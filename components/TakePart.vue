@@ -2,7 +2,7 @@
     <h1 class="text-center"><b>Your</b> Voice Matters</h1>
     <v-row class="fill-min-height" >
       <v-col class=" pt-15" cols="12" lg="5" offset-lg="1" >
-        <v-card @click="router.push(`/p/current-location/survey`)" height="85%" class="rounded-xl pa-2">
+        <v-card @click="router.push(`/p/survey`)" height="85%" class="rounded-xl pa-2">
             <v-card-title>
               <h3>
                 Engage wih your Opinions!

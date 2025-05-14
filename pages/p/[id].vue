@@ -170,10 +170,6 @@ export default {
 
 
 /* Ensure consistent card heights */
-.v-row .v-col {
-  display: flex;
-  align-items: stretch;
-}
 
 .v-card {
   display: flex;
@@ -202,7 +198,6 @@ export default {
 }
 
 .v-card:hover {
-  transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
 }
 

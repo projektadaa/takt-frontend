@@ -14,9 +14,8 @@
 }
 h1,h2,h3, h4 { 
   color:#264D5F;
-  font-weight:600 ;
 }
-h1 { font-weight: 400 !important;}
+
 html { 
   overflow: hidden;
   font-family: 'Inter';
