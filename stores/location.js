@@ -20,6 +20,8 @@ export const usePanelStore = defineStore('panel', () => {
   
   
   const description = computed(() => { 
+    window.console.log(locale.value)
+  
     const lang = panel.value.translations?.find((el) => el.languages_code === locale.value)
     return lang?.description
   })

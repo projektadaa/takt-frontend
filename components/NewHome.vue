@@ -35,7 +35,7 @@
     <!-- Four Cards Section -->
     <v-row>
         <!-- Proto-Site Card -->
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="6" md="4">
         <v-card rounded="xl" class="h-100" >
             <v-card-text >
             <h3 class="text-h5 font-weight-bold mb-2">Proto-Site</h3>
@@ -63,7 +63,7 @@
         </v-col>
 
         <!-- Take Part Card -->
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="6" md="4">
         <v-card rounded="xl" class="h-100">
             <v-card-text>
             <h3 class="text-h5 font-weight-bold mb-2">Take Part</h3>
@@ -88,7 +88,7 @@
         </v-col>
 
         <!-- Projects Card -->
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="6" md="4">
         <v-card rounded="xl" class="h-100">
             <v-card-text>
             <h3 class="text-h5 font-weight-bold mb-2">Projects</h3>
@@ -106,7 +106,7 @@
                 <v-img
                 src="~/assets/Organizing projects-cuate-2.png"
                 alt="Projects illustration"
-                height="220px"
+                height="250px"
 
                 />
             </div>
@@ -115,7 +115,7 @@
         </v-col>
 
         <!-- Games Card -->
-        <v-col cols="12" sm="6" md="3">
+        <!-- <v-col cols="12" sm="6" md="3">
             <v-card rounded="xl" class="h-100">
                 <v-card-text>
                 <h3 class="text-h5 font-weight-bold mb-2">Games <small>(Coming Soon)</small></h3>
@@ -139,7 +139,7 @@
                 </div>
                 </v-card-text>
             </v-card>
-        </v-col>
+        </v-col> -->
     </v-row>
 </template>
 <script setup>

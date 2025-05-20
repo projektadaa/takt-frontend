@@ -2,9 +2,9 @@
   <v-app  class="page-background">
    <!-- Background wrapper -->
       <!-- Top Navigation -->
-        <v-app-bar color="amber-lighten-1" flat>
+        <v-app-bar flat>
             <v-toolbar-title >
-              <v-btn @click="router.go(-1)" class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>Back</v-btn>
+              <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>Back</v-btn>
             </v-toolbar-title>
             <v-btn class="mr-10" >
                 <v-img src="~/assets/logo.png" container width="100px"/>
@@ -55,37 +55,31 @@
                     </v-btn>
                     </v-list-item>
                     
-                    <v-list-item :class="active.indexOf(`p-id-games`) > -1 ?  `active`: ``"> 
-                    <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/games`)">
-                        Games
-                    </v-btn>
-                    </v-list-item>
+                    
                 </v-list>
                 <v-spacer></v-spacer>
     
-                <v-list class="text-center mx-auto mt-15" style="background-color: white !important; width:40px; border-radius: 150px; padding:0" >
-                    <v-list-item class="pa-0 ma-0" >
+                <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0" >
+                    <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages" >
                         <v-img 
                             class="mx-auto"
                             src="~/assets/lang/eng.png"
                             alt="English"
                             width="35px"
                             height="35px"
-                            @click="setLocale(`en`)"
-
+                            @click="showLanguages ? changeLanguage(`en`) : showLanguages=true"
                             style="cursor:pointer"
                         />
                     </v-list-item>
-                    <v-list-item class="pa-0 ma-0" >
+                    <v-list-item class="pa-0 ma-0" v-if="locale==`de` || showLanguages" >
                         <v-img
                             class="mx-auto"
                             src="~/assets/lang/deu.png"
                             alt="Deu"
                             style="cursor:pointer"
-
                             width="35px"
                             height="35px"
-                            @click="setLocale(`de`)"
+                            @click="showLanguages ? changeLanguage(`de`) : showLanguages=true"
 
                             />
                     </v-list-item>
@@ -97,24 +91,32 @@
 
 <script>
 import { usePanelStore } from '~/stores/location'
+import { useI18n } from 'vue-i18n'
+
+  
 export default {
   name: 'ClimateActionPage',
   
   setup() { 
+
     const route = useRoute()
     const router = useRouter()
     const { setLocale, locale } = useI18n()
     const active = computed(() =>  route.name)
    const panelStore = usePanelStore()
-
+    const showLanguages =  ref(false)
     const { loading, panel, loadLocation } = panelStore
 
-    return { route, router, setLocale, locale, active, loading, panel, loadLocation}
+    return { route, router, setLocale, locale, active, loading, panel, loadLocation, showLanguages}
   },
   mounted() {
     this.loadLocation()
   },
   methods: {
+    changeLanguage(lang) { 
+      this.setLocale(lang)
+      this.showLanguages=false
+    }
   }
 }
 </script>

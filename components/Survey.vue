@@ -1,6 +1,5 @@
 <template>
     <v-row class="h-100">
-
         <v-col cols="12" >
             <v-progress-linear :model-value="answers.length" :max="questions.length" height="25" color="#688C9C"></v-progress-linear>
             <v-btn to="/p/current-location/take-part" size="x-large" variant="text" class="text-h4 mt-5" color="#264D5F"><v-icon>mdi-chevron-left</v-icon> Exit the survey</v-btn>
@@ -34,21 +33,25 @@
                         </v-row>
                     </v-carousel-item>
                     <v-carousel-item> 
-                        <v-row>
+                        <v-row style="min-width:100%">
                             <v-col cols="12" class="px-10"  >
                                 <h1 style="font-size:40px">Demographics And Accessibility Questionnaire</h1>
-                                <p  style="font-size:40px">Select Your Age</p>
+                                <p style="font-size:40px">Select Your Age</p>
                             </v-col>
-                            <v-col cols="12" class=" px-10 ">
-                                <v-list style="background:transparent;" >
+                            <v-col cols="12" class=" px-10 text-right ">
+                                <v-list style="background:transparent; text-align: left;" >
                                     <v-list-item class="rounded-xl my-5" @click="a == selectedAge? selectedAge=null : selectedAge=a" :value="a" style=" border:1px solid black; font-size:32px;"    v-for="a in age">
                                         {{ a }}
                                     </v-list-item>
                                 </v-list>
-
-                            </v-col>
-                            <v-col class="text-right px-10" >
-                                <v-btn class="rounded-xl" size="x-large" v-if="selectedAge" @click="model++" variant="flat" color="#264D5F" style="color:white">
+                                <v-btn 
+                                    class="rounded-xl" 
+                                    size="x-large" 
+                                    v-if="selectedAge" 
+                                    @click="model++" 
+                                    variant="flat" 
+                                    color="#264D5F" 
+                                    style="color:white; text-transform: none;">
                                     Next
                                 </v-btn>
                             </v-col>
@@ -60,17 +63,18 @@
                                 <h1 style="font-size:40px">Demographics And Accessibility Questionnaire</h1>
                                 <p style="font-size:40px" >Select Your Gender Identity</p>
                             </v-col>
-                            <v-col cols="12" class=" px-10 ">
-                                <v-list style="background:transparent;" >
+                            <v-col cols="12" class=" px-10 text-right ">
+                                <v-list style="background:transparent; text-align: left;" >
                                     <v-list-item class="rounded-xl my-5" @click="a == selectedGender? selectedGender=null : selectedGender=a" :value="a" style=" border:1px solid black; font-size:32px;" v-for="a in genders">
                                         {{ a }}
                                     </v-list-item>
                                 </v-list>
-                            </v-col>
-                            <v-col class="text-right px-10" >
-                                <v-btn class="rounded-xl" size="x-large" v-if="selectedGender" @click="model++" variant="flat" color="#264D5F" style="color:white">
+                                  <v-btn class="rounded-xl" size="x-large" v-if="selectedGender" @click="model++" variant="flat" color="#264D5F" style="color:white">
                                     Next
                                 </v-btn>
+                            </v-col>
+                            <v-col class="text-right" >
+                              
                             </v-col>
                         </v-row>
                     </v-carousel-item>
@@ -133,9 +137,15 @@
         </v-row>
 </template>
 <style scoped>
-.v-list-item--active  { 
+.v-list-item--active{ 
     font-weight:bold;
+    background-color: white;
 }
+
+ .v-list-item--active > .v-list-item__overlay  { 
+    opacity:0
+
+ }
 .backButton { 
     width: 250px;
     min-height: 75px;
@@ -161,6 +171,7 @@ h1 {
 .btnAnswer { 
     background-color:#374151;
     color:white !important;
+    border-radius: 250px;
 }
 .start-button {
   font-size: 1.5rem;

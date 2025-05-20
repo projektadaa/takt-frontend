@@ -60,7 +60,7 @@
                 </div>
             </v-card-text>
         </v-card>
-        <v-card  class="rounded-xl pa-2 mt-6">
+        <!-- <v-card  class="rounded-xl pa-2 mt-6">
             <v-card-title>
                <h3>The Team</h3> 
             </v-card-title>
@@ -75,9 +75,9 @@
                     </v-card-text>
                 </v-card>
             </v-card-text>
-        </v-card>
+        </v-card> -->
         </v-col>
-        <v-col cols="5" class="d-flex flex-column">
+        <v-col cols="4" class="d-flex flex-column justify-center">
             <v-img min-width="100%" max-height="500px" class="mx-auto" contain src="~/assets/Team goals-pana.png"></v-img>
 
             <v-card width="550px" class="text-center mt-n4 mx-auto rounded-xl">

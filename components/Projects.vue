@@ -4,7 +4,7 @@
         <v-col id="projects" cols="4" v-for="(projects_id, index)  in projects" :key="projects_id.projects_id" >
             <v-card class="rounded-xl" width="100%" @click="selectedIndex=index; showProjectDetail=true" >
                 <v-card-title>
-                    <v-img class="mx-auto rounded-xl mb-4" width="100%"  cover height="250px"
+                    <v-img class="mx-auto rounded-xl mt-2 mb-4" width="100%"  cover height="250px"
                         :src="`https://armn.takt.city/assets/${projects_id.image}`" />                                
                     <h4 >{{ projects_id.title }}</h4>
                 </v-card-title>
@@ -21,21 +21,18 @@
         </v-col>
     </v-row>
     <v-dialog v-model="showProjectDetail" max-width="60vw" >
-        <v-card >
+        <v-card class="rounded-lg">
             <v-card-title><v-btn variant="text" class="pl-0" @click="showProjectDetail = false"><v-icon>mdi-chevron-left</v-icon> Exit</v-btn></v-card-title>
-            <v-card-text>
-                <v-img max-height="250px" cover :src="`https://armn.takt.city/assets/${projectSelected.image}`" />                                
+            <v-card-text class="pt-0">
+                <v-img max-height="250px" class="rounded-lg" cover :src="`https://armn.takt.city/assets/${projectSelected.image}`" />                                
                 <v-row>
                     <v-col cols="7" class="d-flex flex-column">
-                        <h3 class="w-100">{{ projectSelected.title }}</h3>
+                        <h3 class="w-100 mt-2">{{ projectSelected.title }}</h3>
                         <h5>{{ projectSelected.location }}</h5>
 
                     </v-col>
                     <v-col cols="5">
-                        <audio  id="audioPlayer" controls @ended="completeAudio" @canplay="audioLoaded" @timeupdate="timeUpdate">
-                            <source :src="`https://armn.takt.city/assets/${projectSelected.audio}`" type="audio/mpeg">
-                            Your browser does not support the audio element.
-                        </audio>
+                        <AudioPlayer :audio="projectSelected.audio"></AudioPlayer>
                     </v-col>
                 </v-row>
                 <p class="mt-5"> {{ projectSelected.description }}</p>
@@ -52,6 +49,9 @@
 <style scoped>
 p { 
     color:#688C9C
+}
+.v-list-item--active { 
+    background-color: white !important;
 }
 </style>
 <script setup>

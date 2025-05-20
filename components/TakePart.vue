@@ -12,7 +12,7 @@
             <v-card-text>
                 <p class>Your opinions matter, Participate in our surveys to influence the decisions shaping the future of our community and contribute to meaningful change.</p>
                 <v-img width="80%" class="mx-auto" src="~/assets/Customer Survey-cuate.png" ></v-img>
-                <p class="text-right">
+                <p style="position:absolute; bottom:15px; right:15px;">
                   <v-btn color="#E3E3E3"variant="flat" >
                   Learn More
                 </v-btn>
@@ -26,13 +26,15 @@
               Find out how you can participate!
             </h3></v-card-title>
             <v-card-subtitle>Make Your Voce Count!</v-card-subtitle>
-            <v-card-text >
-                <p class="mb-5">Your opinions matter, Participate in our surveys to influence the decisions shaping the future of our community and contribute to meaningful change.</p>
-                <v-img  src="~/assets/Creative team-cuate.png" ></v-img>
-                <p class="text-right">
-                  <v-btn color="#E3E3E3"variant="flat" >
-                  Learn More
-                </v-btn>
+            <v-card-text  >
+                <p class="mb-15">Your opinions matter, Participate in our surveys to influence the decisions shaping the future of our community and contribute to meaningful change.
+                     
+                </p>
+             <v-img  src="~/assets/Creative team-cuate.png" ></v-img>
+                <p style="position:absolute; bottom:15px; right:15px;">
+              <v-btn color="#E3E3E3"variant="flat" >
+                Learn More
+              </v-btn>
                 </p>
             </v-card-text>
         </v-card>
