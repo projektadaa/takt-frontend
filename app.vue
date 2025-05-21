@@ -6,13 +6,9 @@
 </template>
 
 <style>
-@font-face {
-    font-family: 'Inter';
-    src:  url('@/assets/font/Inter.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-h1,h2,h3, h4 { 
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+h1, h2, h3, h4 {
   color:#264D5F;
 }
 
@@ -20,8 +16,8 @@ html {
   overflow: hidden;
   font-family: 'Inter';
 }
- /* ===== Scrollbar CSS ===== */
-  /* Firefox */
+
+
 
 
   * {
