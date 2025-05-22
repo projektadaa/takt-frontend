@@ -4,7 +4,7 @@
       <!-- Top Navigation -->
         <v-app-bar flat>
             <v-toolbar-title >
-              <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>Back</v-btn>
+              <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>{{ $t('Back') }}</v-btn>
             </v-toolbar-title>
             <v-btn class="mr-10" >
                 <v-img src="~/assets/logo.png" container width="100px"/>
@@ -27,31 +27,31 @@
                 <v-list nav density="compact">
                     <v-list-item :class="active == `p-id` ?  `active`: ``">
                     <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location`)">
-                        Home
+                        {{ $t('Home') }}
                     </v-btn>
                     </v-list-item>
                     
                     <v-list-item :class="active.indexOf(`p-id-about`) > -1 ? `active`: ``">
                     <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/about`)">
-                        About
+                        {{ $t('About') }}
                     </v-btn>
                     </v-list-item>
                     
                     <v-list-item :class="active.indexOf(`p-id-proto-site`) > -1  ?  `active`: ``">
                     <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/proto-site`)">
-                        Proto-Site
+                        {{ $t('ProtoSite') }}
                     </v-btn>
                     </v-list-item>
                     
                     <v-list-item :class="active.indexOf(`p-id-take-part`) > -1 || active.indexOf(`p-id-survey`) > -1 || active.indexOf(`p-id-participate`) > -1 ?  `active`: ``">
                     <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/take-part`)">
-                        Take Part
+                        {{ $t('TakePart') }}
                     </v-btn>
                     </v-list-item>
                     
                     <v-list-item :class="active.indexOf(`p-id-projects`) > -1  ?  `active`: ``">
                     <v-btn variant="plain" :ripple="false" @click="router.push(`/p/current-location/projects`)">
-                        Projects
+                        {{ $t('Projects') }}
                     </v-btn>
                     </v-list-item>
                     

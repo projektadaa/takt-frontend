@@ -1,5 +1,5 @@
 <template>
-    <h1 class="text-center mb-10">Projects in which <b>YOU</b> can participate</h1>
+    <h1 class="text-center mb-10">{{ $t('projects.title') }}</h1>
     <v-row style="max-height:80vh; overflow: auto;">
         <v-col id="projects" cols="4" v-for="(projects_id, index)  in projects" :key="projects_id.projects_id" >
             <v-card class="rounded-xl" width="100%" @click="selectedIndex=index; showProjectDetail=true" >
@@ -12,7 +12,7 @@
                     <p style="min-height:40px">Where? {{ projects_id.location }}</p>
                     <p class="text-right">
                         <v-btn color="#E3E3E3" class="px-2" variant="flat" >
-                            Show More
+                            {{ $t('projects.showMore') }}
                             <v-icon  size="x-large">mdi-chevron-down</v-icon>
                         </v-btn>
                     </p>
@@ -22,7 +22,7 @@
     </v-row>
     <v-dialog v-model="showProjectDetail" max-width="60vw" >
         <v-card class="rounded-lg">
-            <v-card-title><v-btn variant="text" class="pl-0" @click="showProjectDetail = false"><v-icon>mdi-chevron-left</v-icon> Exit</v-btn></v-card-title>
+            <v-card-title><v-btn variant="text" class="pl-0" @click="showProjectDetail = false"><v-icon>mdi-chevron-left</v-icon> {{ $t('projects.exit') }}</v-btn></v-card-title>
             <v-card-text class="pt-0">
                 <v-img max-height="250px" class="rounded-lg" cover :src="`https://armn.takt.city/assets/${projectSelected.image}`" />                                
                 <v-row>
@@ -39,7 +39,7 @@
             </v-card-text>
             <v-card-actions class="text-right">
                 <!-- <v-btn @click="showProjectDetail=false" color="#E3E3E3" class="px-2" variant="flat" >
-                    Show Less
+                    {{ $t('projects.showLess') }}
                     <v-icon  size="x-large">mdi-chevron-up</v-icon>
                 </v-btn> -->
             </v-card-actions>
