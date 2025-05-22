@@ -6,7 +6,7 @@
             <v-toolbar-title >
               <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home` && !route.path.includes('thank-you')"><v-icon class="mr-1">mdi-chevron-left</v-icon>{{ $t('Back') }}</v-btn>
             </v-toolbar-title>
-            <v-btn class="mr-10" >
+            <v-btn class="mr-10" @click="router.push('/')">
                 <v-img src="~/assets/logo.png" container width="100px"/>
             </v-btn>
         </v-app-bar>
@@ -207,6 +207,7 @@ export default {
   color:#140d07;
   font-size: 27px; /* 25px + 2px */
   border:0px;
+  font-family: 'Roboto', sans-serif;
 }
 
 .active { 
@@ -214,17 +215,19 @@ export default {
     border-top-left-radius: 250px !important;
     border-bottom-left-radius: 250px !important;
     font-weight: bold !important;
-    font-family: "Inter";
+    font-family: 'Roboto', sans-serif;
     right:-7px
 }
 
 .v-btn { 
   text-transform: none !important;
+  font-family: 'Roboto', sans-serif;
 }
 
 .active .v-btn__content { 
   font-weight: bold;
   color:#140D07 !important;
+  font-family: 'Roboto', sans-serif;
 }
 
 /* Ensure text in cards is dark and readable */

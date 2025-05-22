@@ -120,7 +120,7 @@
                         <h1 class="text-center mb-5" style="font-size:55px; font-weight: 500;">Thank You For Your Participation!</h1>
                         <v-row>
                             <v-col class="align-end text-center d-flex">
-                                <v-btn @click="resetSurvey" class="backButton">
+                                <v-btn @click="resetSurvey" class="backButton" v-if="model !== questions.length + 3">
                                     Back
                                 </v-btn>
                             </v-col>

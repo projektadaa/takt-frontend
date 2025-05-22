@@ -312,10 +312,31 @@ export default {
 }
 
 .language-selector {
-  position: absolute;
-  top: 5%;
-  left: 5%;
+  position: fixed;
+  bottom: 5%;
+  right: 5%;
   z-index: 10;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 50px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.language-selector .v-list {
+  margin: 0;
+  padding: 0;
+}
+
+.language-selector .v-list-item {
+  padding: 5px;
+}
+
+.language-selector .v-img {
+  transition: transform 0.2s ease;
+}
+
+.language-selector .v-img:hover {
+  transform: scale(1.1);
 }
 
 /* For optimized performance on different screen sizes */
