@@ -124,7 +124,7 @@ export default {
 /* Background styling - matching the exact amber tone from the image */
 .page-background {
   min-height: 100vh;
-  background: linear-gradient(254.21deg, #FCB34A -1.16%, #F8F5F6 195.68%);
+  background-color:#FFC36D;
   background-size: cover;
   background-attachment: fixed;
 }
@@ -228,6 +228,7 @@ export default {
   font-weight: bold;
   color:#140D07 !important;
 }
+
 /* Ensure text in cards is dark and readable */
 .v-card-text {
   color: #2C2C2C !important;
