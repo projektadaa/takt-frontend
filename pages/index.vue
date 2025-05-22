@@ -240,14 +240,14 @@ export default {
 }
 
 .headline-primary {
-  font-size: 3rem;
+  font-size: 3.125rem;
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 0.5rem;
 }
 
 .headline-secondary {
-  font-size: 2.5rem;
+  font-size: 2.625rem;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -258,7 +258,7 @@ export default {
 }
 
 .start-button {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   text-transform: none;
   letter-spacing: 0.5px;
 }
@@ -280,10 +280,11 @@ export default {
 .date-time {
   text-align: right;
   margin-bottom: 0.5rem;
+  font-size: 1.125rem;
 }
 
 .time {
-  font-size: 2rem;
+  font-size: 2.125rem;
   font-weight: 700;
 }
 
@@ -294,19 +295,19 @@ export default {
 }
 
 .temp-value {
-  font-size: 3rem;
+  font-size: 3.125rem;
   font-weight: 700;
   line-height: 1;
   margin: 0;
 }
 
 .temp-unit {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   vertical-align: top;
 }
 
 .weather-condition {
-  font-size: 0.9rem;
+  font-size: 1.125rem;
   margin: 0;
 }
 
@@ -320,15 +321,15 @@ export default {
 /* For optimized performance on different screen sizes */
 @media (max-width: 768px) {
   .headline-primary {
-    font-size: 2.5rem;
+    font-size: 2.625rem;
   }
   
   .headline-secondary {
-    font-size: 2rem;
+    font-size: 2.125rem;
   }
   
   .start-button {
-    font-size: 1.2rem;
+    font-size: 1.375rem;
   }
   
   .weather-widget {
@@ -336,11 +337,11 @@ export default {
   }
   
   .time {
-    font-size: 1.5rem;
+    font-size: 1.625rem;
   }
   
   .temp-value {
-    font-size: 2.5rem;
+    font-size: 2.625rem;
   }
 }
 </style>

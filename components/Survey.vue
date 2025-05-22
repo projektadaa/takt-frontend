@@ -107,9 +107,12 @@
                             <v-col cols="12" lg="6" class="d-flex align-center justify-center">
                                 {{model-2}}/{{questions.length}}</v-col>
                             <v-col cols="12" lg="2" class="text-right">
-                            <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white">
+                                <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white" v-if="model-2 < questions.length">
                                     Skip Question
-                            </v-btn>
+                                </v-btn>
+                                <v-btn class="rounded-xl" size="x-large" @click="finishSurvey" variant="flat" color="#264D5F" style="color:white" v-else>
+                                    Finish
+                                </v-btn>
                             </v-col>
                         </v-row>
                     </v-carousel-item>
@@ -240,6 +243,13 @@ const choiceAnswer = (answer) => {
 const resetSurvey = () => { 
     answers.value = []
     model.value = 0
+    selectedAge.value = null
+    selectedGender.value = null
+}
+const finishSurvey = () => {
+    // Aqui você pode adicionar lógica para salvar as respostas se necessário
+    resetSurvey()
+    model.value = questions.length + 3 // Move para a tela de agradecimento
 }
 const registerVote = async (answer) => { 
     await $fetch(

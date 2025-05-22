@@ -4,7 +4,7 @@
       <!-- Top Navigation -->
         <v-app-bar flat>
             <v-toolbar-title >
-              <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home`"><v-icon class="mr-1">mdi-chevron-left</v-icon>{{ $t('Back') }}</v-btn>
+              <v-btn @click="router.go(-1)" style="font-size:25px;" color="#264D5F"  class="font-weight-bold" size="xl" v-if="active !== `home` && !route.path.includes('thank-you')"><v-icon class="mr-1">mdi-chevron-left</v-icon>{{ $t('Back') }}</v-btn>
             </v-toolbar-title>
             <v-btn class="mr-10" >
                 <v-img src="~/assets/logo.png" container width="100px"/>
@@ -162,17 +162,12 @@ export default {
   z-index: 999;
 }
 
-
-
 .illustration-box {
   background-color: #F9EFD7;
   border-radius: 16px;
 }
 
-
-
 /* Ensure consistent card heights */
-
 .v-card {
   display: flex;
   flex-direction: column;
@@ -182,6 +177,11 @@ export default {
   flex: 1;
   display: flex;
   flex-direction: column;
+  font-size: 1.1875rem; /* 1rem + 3px */
+}
+
+.v-card-text p {
+  font-size: 1.1875rem; /* 1rem + 3px */
 }
 
 .v-card-text .v-btn {
@@ -190,9 +190,7 @@ export default {
 
 /* Custom buttons and text colors */
 
-
 /* Remove old amber color styling */
-
 
 /* Add transitions for smooth interactions */
 .v-btn, .v-card {
@@ -207,7 +205,7 @@ export default {
 .v-list-item .v-btn {
   margin: 25px 0px;
   color:#140d07;
-  font-size:25px;
+  font-size: 27px; /* 25px + 2px */
   border:0px;
 }
 
@@ -222,8 +220,8 @@ export default {
 
 .v-btn { 
   text-transform: none !important;
-
 }
+
 .active .v-btn__content { 
   font-weight: bold;
   color:#140D07 !important;
@@ -232,5 +230,39 @@ export default {
 /* Ensure text in cards is dark and readable */
 .v-card-text {
   color: #2C2C2C !important;
+}
+
+/* Increase font size for app bar title */
+.v-toolbar-title {
+  font-size: 27px; /* 25px + 2px */
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 24px; /* Aumentado para 24px */
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  margin: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #264D5F;
+  border-radius: 12px;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d3a48;
+  border: 4px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #264D5F rgba(255, 255, 255, 0.4);
 }
 </style>
