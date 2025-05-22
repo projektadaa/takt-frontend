@@ -15,6 +15,27 @@ export default defineI18nConfig(() => ({
         Location: "Location",
         Projects: "Projects",
 
+        //INDEX PAGE
+        index: {
+          headlinePrimary: "Aachen's Going",
+          climateNeutral: "Climate Neutral.",
+          headlineSecondary: "Discover How",
+          youCanHelp: "You Can Help!",
+          start: "Start",
+          weather: {
+            unavailable: "Weather data unavailable",
+            days: {
+              sunday: "Sunday",
+              monday: "Monday",
+              tuesday: "Tuesday",
+              wednesday: "Wednesday",
+              thursday: "Thursday",
+              friday: "Friday",
+              saturday: "Saturday"
+            }
+          }
+        },
+
         //PAGE TITLES
         pageTitles: {
           home: 'Home',
@@ -110,6 +131,27 @@ export default defineI18nConfig(() => ({
         Location: "Standort",
         Projects: "Projekte",
         yourVoiceMatters: "Your Voice Matters",
+
+        //INDEX PAGE
+        index: {
+          headlinePrimary: "Aachen wird",
+          climateNeutral: "klimaneutral.",
+          headlineSecondary: "Entdecken Sie, wie",
+          youCanHelp: "Sie helfen können!",
+          start: "Start",
+          weather: {
+            unavailable: "Wetterdaten nicht verfügbar",
+            days: {
+              sunday: "Sonntag",
+              monday: "Montag",
+              tuesday: "Dienstag",
+              wednesday: "Mittwoch",
+              thursday: "Donnerstag",
+              friday: "Freitag",
+              saturday: "Samstag"
+            }
+          }
+        },
 
         //PAGE TITLES
         pageTitles: {

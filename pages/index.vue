@@ -1,4 +1,3 @@
-
 <template>
   <v-container fluid 
     class="climate-screen" 
@@ -10,10 +9,10 @@
     <div class="climate-content">
       <div class="headline-container">
         <h1 class="headline-primary">
-          Aachen's Going <span class="highlight">Climate Neutral.</span>
+          {{ $t('index.headlinePrimary') }} <span class="highlight">{{ $t('index.climateNeutral') }}</span>
         </h1>
         <h2 class="headline-secondary">
-          Discover How <span class="highlight">You</span> Can Help!
+          {{ $t('index.headlineSecondary') }} <span class="highlight">{{ $t('index.youCanHelp') }}</span>
         </h2>
       </div>
       
@@ -26,7 +25,7 @@
         elevation="3"
         @click="startAction"
       >
-        Start
+        {{ $t('index.start') }}
       </v-btn>
     </div>
     
@@ -47,6 +46,34 @@
         ></v-progress-circular>
       </div>
     </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+      <v-list class="text-center mx-auto" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0">
+        <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages">
+          <v-img 
+            class="mx-auto"
+            src="~/assets/lang/eng.png"
+            alt="English"
+            width="35px"
+            height="35px"
+            @click="showLanguages ? changeLanguage(`en`) : showLanguages=true"
+            style="cursor:pointer"
+          />
+        </v-list-item>
+        <v-list-item class="pa-0 ma-0" v-if="locale==`de` || showLanguages">
+          <v-img
+            class="mx-auto"
+            src="~/assets/lang/deu.png"
+            alt="Deu"
+            style="cursor:pointer"
+            width="35px"
+            height="35px"
+            @click="showLanguages ? changeLanguage(`de`) : showLanguages=true"
+          />
+        </v-list-item>
+      </v-list>
+    </div>
   </v-container>
 </template>
 
@@ -54,9 +81,26 @@
 import bkgKimiko from '~/assets/bkg-kimiko.png'
 import bkgCampus from '~/assets/bkg-campus.png'
 import bkgFinal from '~/assets/bkg-final.png'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'Index',
+  setup() {
+    const { locale, setLocale, t } = useI18n()
+    const showLanguages = ref(false)
+
+    const changeLanguage = (lang) => {
+      setLocale(lang)
+      showLanguages.value = false
+    }
+
+    return {
+      locale,
+      showLanguages,
+      changeLanguage,
+      t
+    }
+  },
   data() {
     return {
       // Background images array
@@ -82,7 +126,15 @@ export default {
       return this.backgrounds[this.currentBackgroundIndex];
     },
     formattedDate() {
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const days = [
+        this.t('index.weather.days.sunday'),
+        this.t('index.weather.days.monday'),
+        this.t('index.weather.days.tuesday'),
+        this.t('index.weather.days.wednesday'),
+        this.t('index.weather.days.thursday'),
+        this.t('index.weather.days.friday'),
+        this.t('index.weather.days.saturday')
+      ];
       const day = days[this.date.getDay()];
       const dateNum = this.date.getDate().toString().padStart(2, '0');
       const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
@@ -133,7 +185,7 @@ export default {
         this.weatherLoading = false;
       } catch (error) {
         console.error('Error fetching weather data:', error);
-        this.weatherCondition = 'Weather data unavailable';
+        this.weatherCondition = this.t('index.weather.unavailable');
         this.temperature = '--';
         this.weatherLoading = false;
       }
@@ -155,7 +207,6 @@ export default {
     this.updateTime(); // Initial update
 
     this.startWeatherRefresh();
-
   },
   beforeDestroy() {
     // Clean up timeout when component is destroyed
@@ -178,7 +229,6 @@ export default {
   padding: 5% 8%;
   color: #1d4e5f;
   overflow: hidden;
-
 }
 
 .climate-content {
@@ -258,6 +308,13 @@ export default {
 .weather-condition {
   font-size: 0.9rem;
   margin: 0;
+}
+
+.language-selector {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  z-index: 10;
 }
 
 /* For optimized performance on different screen sizes */
