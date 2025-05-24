@@ -17,8 +17,8 @@
                         <v-row>
                             <v-col cols="12">   
                                 <h1 style="font-size:48px;" class="mt-5">
-                                    How Can You Help?
-                                    <p style=" font-weight: normal;">Your Feedback Drives Real Change, Get Involved Today!</p>
+                                    {{ $t('survey.howCanYouHelp') }}
+                                    <p style=" font-weight: normal;">{{ $t('survey.feedbackDrivesChange') }}</p>
                                 </h1>
                             </v-col>
                             <v-col cols="12" class="text-center">
@@ -27,7 +27,7 @@
                                     color="#264D5F"
                                     rounded
                                     @click="model++"
-                                    >Let`s Start
+                                    >{{ $t('survey.letsStart') }}
                                 </v-btn>
                             </v-col>
                         </v-row>
@@ -35,8 +35,8 @@
                     <v-carousel-item> 
                         <v-row style="min-width:100%">
                             <v-col cols="12" class="px-10"  >
-                                <h1 style="font-size:40px">Demographics And Accessibility Questionnaire</h1>
-                                <p style="font-size:40px">Select Your Age</p>
+                                <h1 style="font-size:40px">{{ $t('survey.demographicsQuestionnaire') }}</h1>
+                                <p style="font-size:40px">{{ $t('survey.selectYourAge') }}</p>
                             </v-col>
                             <v-col cols="12" class=" px-10 text-right ">
                                 <v-list style="background:transparent; text-align: left;" >
@@ -52,7 +52,7 @@
                                     variant="flat" 
                                     color="#264D5F" 
                                     style="color:white; text-transform: none;">
-                                    Next
+                                    {{ $t('survey.next') }}
                                 </v-btn>
                             </v-col>
                         </v-row>
@@ -60,8 +60,8 @@
                     <v-carousel-item> 
                         <v-row>
                             <v-col cols="12" class="px-10" >
-                                <h1 style="font-size:40px">Demographics And Accessibility Questionnaire</h1>
-                                <p style="font-size:40px" >Select Your Gender Identity</p>
+                                <h1 style="font-size:40px">{{ $t('survey.demographicsQuestionnaire') }}</h1>
+                                <p style="font-size:40px">{{ $t('survey.selectYourGender') }}</p>
                             </v-col>
                             <v-col cols="12" class=" px-10 text-right ">
                                 <v-list style="background:transparent; text-align: left;" >
@@ -70,7 +70,7 @@
                                     </v-list-item>
                                 </v-list>
                                   <v-btn class="rounded-xl" size="x-large" v-if="selectedGender" @click="model++" variant="flat" color="#264D5F" style="color:white">
-                                    Next
+                                    {{ $t('survey.next') }}
                                 </v-btn>
                             </v-col>
                             <v-col class="text-right" >
@@ -101,27 +101,27 @@
                             </v-col>
                             <v-col  cols="12" lg="2" offset-lg="1">
                                 <v-btn class="rounded-xl" size="x-large" @click="model > 0 ? --model : model=0" variant="flat" color="white" style="color:#264D5F">
-                                    Back
+                                    {{ $t('survey.back') }}
                                 </v-btn>
                             </v-col>
                             <v-col cols="12" lg="6" class="d-flex align-center justify-center">
                                 {{model-2}}/{{questions.length}}</v-col>
                             <v-col cols="12" lg="2" class="text-right">
                                 <v-btn class="rounded-xl" size="x-large" @click="model++" variant="flat" color="#264D5F" style="color:white" v-if="model-2 < questions.length">
-                                    Skip Question
+                                    {{ $t('survey.skipQuestion') }}
                                 </v-btn>
                                 <v-btn class="rounded-xl" size="x-large" @click="finishSurvey" variant="flat" color="#264D5F" style="color:white" v-else>
-                                    Finish
+                                    {{ $t('survey.finish') }}
                                 </v-btn>
                             </v-col>
                         </v-row>
                     </v-carousel-item>
                     <v-carousel-item>
-                        <h1 class="text-center mb-5" style="font-size:55px; font-weight: 500;">Thank You For Your Participation!</h1>
+                        <h1 class="text-center mb-5" style="font-size:55px; font-weight: 500;">{{ $t('survey.thankYou') }}</h1>
                         <v-row>
                             <v-col class="align-end text-center d-flex">
                                 <v-btn @click="resetSurvey" class="backButton" v-if="model !== questions.length + 3">
-                                    Back
+                                    {{ $t('survey.back') }}
                                 </v-btn>
                             </v-col>
                             <v-col class="align-end text-center d-flex mx-15">
@@ -129,7 +129,7 @@
                             </v-col>
                             <v-col class="align-end text-center d-flex">
                                 <v-btn to="/p/current-location" class="homeButton" color="#264D5F">
-                                    Home
+                                    {{ $t('survey.home') }}
                                 </v-btn>
                             </v-col>
                         </v-row>

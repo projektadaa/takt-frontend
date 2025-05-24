@@ -117,6 +117,21 @@ export default defineI18nConfig(() => ({
           campusDescription: 'Discover the history and significance of Campus Melaten, a vibrant hub of innovation and community engagement.',
           learnMore: 'Learn More'
         },
+
+        survey: {
+          howCanYouHelp: 'How Can You Help?',
+          feedbackDrivesChange: 'Your Feedback Drives Real Change, Get Involved Today!',
+          letsStart: 'Let\'s Start',
+          demographicsQuestionnaire: 'Demographics And Accessibility Questionnaire',
+          selectYourAge: 'Select Your Age',
+          selectYourGender: 'Select Your Gender Identity',
+          next: 'Next',
+          back: 'Back',
+          skipQuestion: 'Skip Question',
+          finish: 'Finish',
+          thankYou: 'Thank You For Your Participation!',
+          home: 'Home'
+        }
       },
       de: {
         //MENU
@@ -234,6 +249,21 @@ export default defineI18nConfig(() => ({
           campusDescription: 'Entdecken Sie die Geschichte und Bedeutung des Campus Melaten, einem lebendigen Zentrum für Innovation und Gemeinschaftsengagement.',
           learnMore: 'Mehr erfahren'
         },
+
+        survey: {
+          howCanYouHelp: 'Wie können Sie helfen?',
+          feedbackDrivesChange: 'Ihr Feedback treibt echte Veränderungen voran, machen Sie heute mit!',
+          letsStart: 'Los geht\'s',
+          demographicsQuestionnaire: 'Demografischer und Zugänglichkeitsfragebogen',
+          selectYourAge: 'Wählen Sie Ihr Alter',
+          selectYourGender: 'Wählen Sie Ihre Geschlechtsidentität',
+          next: 'Weiter',
+          back: 'Zurück',
+          skipQuestion: 'Frage überspringen',
+          finish: 'Abschließen',
+          thankYou: 'Vielen Dank für Ihre Teilnahme!',
+          home: 'Startseite'
+        }
       }
     }
   }))
