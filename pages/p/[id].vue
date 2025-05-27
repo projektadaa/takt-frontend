@@ -235,9 +235,17 @@ export default {
   font-size: 27px; /* 25px + 2px */
 }
 
-/* Custom Scrollbar Styles */
-::-webkit-scrollbar {
-  width: 24px !important; /* Aumentado para 24px */
+
+/* Firefox (uncomment to work in Firefox, although other properties will not work!)  */
+/** {
+  scrollbar-width: thin;
+  scrollbar-color: #264D5F #EDEDED;
+}*/
+
+
+
+/* ::-webkit-scrollbar {
+  width: 24px !important;
 }
 
 ::-webkit-scrollbar-track {
@@ -258,9 +266,9 @@ export default {
   border: 4px solid rgba(255, 255, 255, 0.5);
 }
 
-/* Firefox Scrollbar */
+
 * {
   scrollbar-width: auto;
   scrollbar-color: #264D5F rgba(255, 255, 255, 0.4);
-}
+} */
 </style>
