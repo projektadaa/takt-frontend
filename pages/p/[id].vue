@@ -59,14 +59,14 @@
                 </v-list>
                 <v-spacer></v-spacer>
     
-                <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0" >
+                <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0; position:fixed; bottom:15px;" >
                     <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages" >
                         <v-img 
                             class="mx-auto"
                             src="~/assets/lang/eng.png"
                             alt="English"
-                            width="35px"
-                            height="35px"
+                            width="50px"
+                            height="50px"
                             @click="showLanguages ? changeLanguage(`en`) : showLanguages=true"
                             style="cursor:pointer"
                         />
@@ -77,8 +77,8 @@
                             src="~/assets/lang/deu.png"
                             alt="Deu"
                             style="cursor:pointer"
-                            width="35px"
-                            height="35px"
+                            width="50px"
+                            height="50px"
                             @click="showLanguages ? changeLanguage(`de`) : showLanguages=true"
 
                             />
