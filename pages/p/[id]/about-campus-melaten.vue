@@ -7,18 +7,18 @@
         <v-col
           cols="12"
         >
-          <v-item v-slot="{ isSelected, selectedClass, toggle }" v-for="n in days"
+          <v-item v-slot="{ isSelected, toggle }" v-for="n in days"
             :key="n.title">
             <v-card
-              :class="['d-flex justify-center align-center mx-2 rounded-xl', isSelected ? `selected` : `standBy`]"
+              :class="['d-flex flex-column mx-2 rounded-xl', isSelected ? `selected` : `standBy`]"
               @click="toggle"
               min-width="260px"
             >
               <v-card-title class="w-100">
-                <v-img v-if="isSelected" class="mt-2 rounded-lg" :src="n.image" min-height="250px" min-width="100" cover />
+                <v-img v-if="isSelected" class="mt-2 rounded-lg" :src="n.image" height="200px" min-width="100" cover />
                 <p :class="isSelected ?  `text-h3 text-left mt-2` :  `text-h4 text-center`" class="w-100 ">{{ n.title }}</p>
               </v-card-title>
-              <v-card-text v-if="isSelected">
+              <v-card-text v-if="isSelected" class="description-scroll">
                 <p>{{ n.text }}</p>
               </v-card-text>
             </v-card>
@@ -91,5 +91,29 @@ const days = [
   background-position: center;
   background-color:#FFFFFF70;
   background-blend-mode:color;
+}
+
+.description-scroll {
+  overflow-y: auto;
+  max-height: 200px;
+  padding-right: 8px;
+}
+
+.description-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.description-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.description-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.description-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
 </style>

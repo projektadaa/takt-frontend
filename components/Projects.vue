@@ -2,14 +2,14 @@
     <h1 class="text-center mb-10">{{ $t('projects.title') }}</h1>
     <v-row style="max-height:80vh; overflow: auto;">
         <v-col id="projects" cols="4" v-for="(projects_id, index)  in projects" :key="projects_id.projects_id" >
-            <v-card class="rounded-xl" width="100%" @click="selectedIndex=index; showProjectDetail=true" >
-                <v-card-title>
+            <v-card class="rounded-xl project-card" width="100%" @click="selectedIndex=index; showProjectDetail=true" >
+                <v-card-title class="project-title">
                     <v-img class="mx-auto rounded-xl mt-2 mb-4" width="100%"  cover height="250px"
                         :src="`https://armn.takt.city/assets/${projects_id.image}`" />                                
-                    <h4 >{{ projects_id.title }}</h4>
+                    <h4 class="text-truncate-2">{{ projects_id.title }}</h4>
                 </v-card-title>
                 <v-card-text>
-                    <p style="min-height:40px">Where? {{ projects_id.location }}</p>
+                    <p class="text-truncate">Where? {{ projects_id.location }}</p>
                     <p class="text-right">
                         <v-btn color="#E3E3E3" class="px-2" variant="flat" >
                             {{ $t('projects.showMore') }}
@@ -21,28 +21,29 @@
         </v-col>
     </v-row>
     <v-dialog v-model="showProjectDetail" max-width="60vw" >
-        <v-card class="rounded-lg">
-            <v-card-title><v-btn variant="text" class="pl-0" @click="showProjectDetail = false"><v-icon>mdi-chevron-left</v-icon> {{ $t('projects.exit') }}</v-btn></v-card-title>
-            <v-card-text class="pt-0">
-                <v-img max-height="250px" class="rounded-lg" cover :src="`https://armn.takt.city/assets/${projectSelected.image}`" />                                
-                <v-row>
-                    <v-col cols="7" class="d-flex flex-column">
-                        <h3 class="w-100 mt-2">{{ projectSelected.title }}</h3>
-                        <h5>{{ projectSelected.location }}</h5>
-
-                    </v-col>
-                    <v-col cols="5">
-                        <AudioPlayer :audio="projectSelected.audio"></AudioPlayer>
-                    </v-col>
-                </v-row>
-                <p class="mt-5"> {{ projectSelected.description }}</p>
+        <v-card class="rounded-lg dialog-card">
+            <v-card-title class="dialog-header">
+                <v-btn variant="text" class="pl-0" @click="showProjectDetail = false">
+                    <v-icon>mdi-chevron-left</v-icon> {{ $t('projects.exit') }}
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-0 dialog-content">
+                <div class="dialog-fixed-content">
+                    <v-img max-height="250px" class="rounded-lg" cover :src="`https://armn.takt.city/assets/${projectSelected.image}`" />                                
+                    <v-row>
+                        <v-col cols="7" class="d-flex flex-column">
+                            <h3 class="w-100 mt-2">{{ projectSelected.title }}</h3>
+                            <h5>{{ projectSelected.location }}</h5>
+                        </v-col>
+                        <v-col cols="5">
+                            <AudioPlayer :audio="projectSelected.audio"></AudioPlayer>
+                        </v-col>
+                    </v-row>
+                </div>
+                <div class="dialog-scroll-content">
+                    <p class="mt-5">{{ projectSelected.description }}</p>
+                </div>
             </v-card-text>
-            <v-card-actions class="text-right">
-                <!-- <v-btn @click="showProjectDetail=false" color="#E3E3E3" class="px-2" variant="flat" >
-                    {{ $t('projects.showLess') }}
-                    <v-icon  size="x-large">mdi-chevron-up</v-icon>
-                </v-btn> -->
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -52,6 +53,78 @@ p {
 }
 .v-list-item--active { 
     background-color: white !important;
+}
+
+.project-card {
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .v-card-title {
+    flex: 0 0 auto;
+    padding: 16px;
+}
+
+.project-card .v-card-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    min-height: 2.4em;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+@media (max-width: 600px) {
+    .text-truncate-2 {
+        -webkit-line-clamp: 3;
+        min-height: 3.6em;
+    }
+}
+
+.dialog-card {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+.dialog-header {
+    flex: 0 0 auto;
+}
+
+.dialog-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.dialog-fixed-content {
+    flex: 0 0 auto;
+    padding: 16px;
+}
+
+.dialog-scroll-content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0 16px 16px 16px;
 }
 </style>
 <script setup>

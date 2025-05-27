@@ -61,14 +61,14 @@
     
                 
             </v-navigation-drawer>
-            <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0; position:fixed; bottom: 20px; right: 20px; z-index: 9999" >
+            <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:50px; border-radius: 150px; padding:0; position:fixed; bottom: 20px; right: 20px; z-index: 9999" >
                     <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages" >
                         <v-img 
                             class="mx-auto"
                             src="~/assets/lang/eng.png"
                             alt="English"
-                            width="50px"
-                            height="50px"
+                            width="60px"
+                            height="60px"
                             @click="showLanguages ? changeLanguage(`en`) : showLanguages=true"
                             style="cursor:pointer"
                         />
@@ -79,8 +79,8 @@
                             src="~/assets/lang/deu.png"
                             alt="Deu"
                             style="cursor:pointer"
-                            width="50px"
-                            height="50px"
+                            width="60px"
+                            height="60px"
                             @click="showLanguages ? changeLanguage(`de`) : showLanguages=true"
                             />
                     </v-list-item>
@@ -241,7 +241,7 @@ export default {
 
 /* Custom Scrollbar Styles */
 ::-webkit-scrollbar {
-  width: 24px; /* Aumentado para 24px */
+  width: 24px !important; /* Aumentado para 24px */
 }
 
 ::-webkit-scrollbar-track {

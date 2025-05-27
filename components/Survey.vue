@@ -140,6 +140,10 @@
         </v-row>
 </template>
 <style scoped>
+.v-list-item__overlay {
+  background-color: transparent !important;
+}
+
 .v-list-item--active{ 
     font-weight:bold;
     background-color: white;

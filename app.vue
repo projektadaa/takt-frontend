@@ -11,7 +11,9 @@
 h1, h2, h3, h4 {
   color:#264D5F;
 }
-
+.v-list-item__overlay {
+  background-color: transparent !important;
+}
 html { 
   overflow: hidden;
   font-family: 'Inter';
@@ -23,7 +25,11 @@ html {
   * {
   --sb-track-color: #F8F5F650;
   --sb-thumb-color: #B1BCC0;
-  --sb-size: 10px;
+  --sb-size: 24px !important;
+}
+
+::-webkit-scrollbar {
+  width: 24px !important; /* Aumentado para 24px */
 }
 
 *::-webkit-scrollbar {
