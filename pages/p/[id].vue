@@ -54,14 +54,10 @@
                         {{ $t('Projects') }}
                     </v-btn>
                     </v-list-item>
-                    
-                    
                 </v-list>
                 <v-spacer></v-spacer>
-    
-                
             </v-navigation-drawer>
-            <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:50px; border-radius: 150px; padding:0; position:fixed; bottom: 20px; right: 20px; z-index: 9999" >
+            <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:50px; border-radius: 150px; padding:0; position:fixed; bottom: 20px; right: 70px; z-index: 9999" >
                     <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages" >
                         <v-img 
                             class="mx-auto"
