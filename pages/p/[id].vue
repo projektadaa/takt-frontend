@@ -59,7 +59,9 @@
                 </v-list>
                 <v-spacer></v-spacer>
     
-                <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0; position:fixed; bottom:15px;" >
+                
+            </v-navigation-drawer>
+            <v-list class="text-center mx-auto mt-15" style="background-color: transparent !important; width:40px; border-radius: 150px; padding:0; position:fixed; bottom: 20px; right: 20px; z-index: 9999" >
                     <v-list-item class="pa-0 ma-0" v-if="locale==`en` || showLanguages" >
                         <v-img 
                             class="mx-auto"
@@ -80,12 +82,10 @@
                             width="50px"
                             height="50px"
                             @click="showLanguages ? changeLanguage(`de`) : showLanguages=true"
-
                             />
                     </v-list-item>
                 </v-list>
-            </v-navigation-drawer>
-        </v-main>
+          </v-main>
     </v-app>
 </template>
 
@@ -93,18 +93,16 @@
 import { usePanelStore } from '~/stores/location'
 import { useI18n } from 'vue-i18n'
 
-  
 export default {
   name: 'ClimateActionPage',
   
   setup() { 
-
     const route = useRoute()
     const router = useRouter()
     const { setLocale, locale } = useI18n()
     const active = computed(() =>  route.name)
-   const panelStore = usePanelStore()
-    const showLanguages =  ref(false)
+    const panelStore = usePanelStore()
+    const showLanguages = ref(false)
     const { loading, panel, loadLocation } = panelStore
 
     return { route, router, setLocale, locale, active, loading, panel, loadLocation, showLanguages}
@@ -121,6 +119,7 @@ export default {
 }
 </script>
 <style>
+
 /* Background styling - matching the exact amber tone from the image */
 .page-background {
   min-height: 100vh;
