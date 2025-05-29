@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" max-width="60vw" class="project-dialog">
+  <v-dialog v-model="dialog" max-width="60vw"  height="750px" class="project-dialog">
     <v-card class="rounded-lg dialog-card">
       <v-card-title class="dialog-header">
         <v-btn variant="text" class="pl-0" @click="dialog = false">

@@ -26,9 +26,14 @@
       v-model="dialog"
       :title="selectedItem?.title || ''"
       :subtitle="selectedItem?.location || ''"
-      :description="selectedItem?.description || ''"
+      :description="selectedItem?.long_description || ''"
       :image="selectedItem?.image ? `https://armn.takt.city/assets/${selectedItem.image}` : ''"
-    />
+    >
+        <template #extra-content>
+        <AudioPlayer :audio="selectedItem?.audio"></AudioPlayer>
+        <QrCode :qrcode="selectedItem.qrcode"></QrCode>
+      </template>
+  </ProjectDialog>
   </div>
 </template>
 

@@ -17,7 +17,9 @@ export const usePanelStore = defineStore('panel', () => {
     questions: [], 
     translations: []
   })
-  
+  const aboutUs = ref({})
+  const aboutCampus = ({})
+  const home = ref({})
   
   const description = computed(() => { 
     window.console.log(locale.value)
@@ -88,7 +90,7 @@ export const usePanelStore = defineStore('panel', () => {
           headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
         }
       )
-      loadPages()
+      // loadPages()
       if (data[0]) panel.value = data[0]
     } catch (error) {
       console.error('Error loading location data:', error)
@@ -96,18 +98,89 @@ export const usePanelStore = defineStore('panel', () => {
       setTimeout(() => { loading.value = false }, 3000)
     }
   }
-  const loadPages = async () => {
+  const loadAboutCampus = async () => {
     try {
       const { data } = await $fetch(
         'https://armn.takt.city/items/about_campus',
         {
           headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
         })
+        console.log(data)
+        aboutCampus.value = data
       }
     catch (error) {
       console.error('Error loading location data:', error)
     } 
   }
+  const loadAboutUs = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/about_us',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    console.log(data)
+    aboutUs.value = data
+  } catch (error) {
+    console.error('Error loading about us data:', error)
+  }
+}
+
+const loadHome = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/home',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    console.log(data)
+    home.value = data
+  } catch (error) {
+    console.error('Error loading home data:', error)
+  }
+}
+
+const loadKimikoFestival = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/kimiko_festival',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    console.log(data)
+    kimikoFestival.value = data
+  } catch (error) {
+    console.error('Error loading kimiko festival data:', error)
+  }
+}
+
+const loadProtoSite = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/proto_site',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    console.log(data)
+    protoSite.value = data
+  } catch (error) {
+    console.error('Error loading proto site data:', error)
+  }
+}
+
+const loadTakePart = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/take_part',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    console.log(data)
+    takePart.value = data
+  } catch (error) {
+    console.error('Error loading take part data:', error)
+  }
+}
   return {
     loading,
     panel,

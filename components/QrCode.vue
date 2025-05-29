@@ -1,14 +1,13 @@
 <template>
-  <v-menu  location="top">
+  <v-menu  location="top right">
     <template v-slot:activator="{ props }">
       <v-btn color="#264D5F" height="45px" class="mt-2" v-bind="props" variant="text" style="border-radius:15px !important;">
-      <v-icon size="45px">mdi-qrcode</v-icon>
+          <v-img src="@/assets/icon-qrcode.png" width="27px" height="27px" />
       </v-btn>
     </template>
-    <v-list density="compact" style="rounded-xl">
+    <v-list density="compact" style="border-radius:19px" class="mb-2">
       <v-list-item>
         <v-img :src="`https://armn.takt.city/assets/${props.qrcode}`" width="250px" height="250px" />
-
       </v-list-item>
     </v-list>
   </v-menu>

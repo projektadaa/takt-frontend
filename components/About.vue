@@ -16,14 +16,14 @@
                     <v-col cols="2">
                         <v-img src="https://placehold.co/300x140" width="300px" class="rounded-lg" />
                     </v-col>
-                    <v-col cols="12" class="text-right">
+                    <!-- <v-col cols="12" class="text-right">
                         <p class="text-right w-100">
                             <v-btn  color="#E3E3E3"variant="flat" >
                                 {{ $t('about.showMore') }}
                                 <v-icon>mdi-chevron-down</v-icon>
                             </v-btn>
                         </p>
-                    </v-col>
+                    </v-col> -->
                 </v-row>
                
             </v-card-text>
@@ -89,16 +89,16 @@
                             <h5>{{ $t('about.emailAddress') }}</h5>
                             <v-divider>
                             </v-divider>
-                            <p>email@email.com</p>
-                            <p>{{ $t('about.assistanceHours') }}</p>
+                            <p>adaa@pt.rwth-aachen.de</p>
+                            <!-- <p>{{ $t('about.assistanceHours') }}</p> -->
                         </v-col>
-                        <v-col cols="6" class="d-flex flex-column text-left">
+                        <!-- <v-col cols="6" class="d-flex flex-column text-left">
                             <h5>{{ $t('about.phoneNumber') }}</h5>
                             <v-divider>
                             </v-divider>
                             <p>+49 99 9999 999</p>
                             <p>{{ $t('about.assistanceHours') }}</p>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
 
                 </v-card-text>

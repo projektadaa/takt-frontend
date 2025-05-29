@@ -201,8 +201,8 @@ export default defineI18nConfig(() => ({
           taktText: 'TAkt ist ein preisgekröntes Studentenprojekt der ENHANCE Alliance 2023 und des Smart City Ideenwettbewerbs Aachen 2023, das als praktische Fallstudie in der ADAA-Forschung dient. Das Projekt konzentriert sich auf die Steigerung der öffentlichen Beteiligung in städtischen Räumen durch dieses öffentliche interaktive Display (PID). TAkt zielt darauf ab, verschiedene partizipative Initiativen zugänglicher zu machen, indem Bürger über Plattformen für Engagement informiert werden und es einfacher wird, Feedback zu Themen zu geben, die für den Standort des PID relevant sind, in diesem Fall die Proto-Site.',
           readMore: 'Lesen Sie mehr über unsere Arbeit',
           readMoreText: 'Erfahren Sie mehr über die bisher geleistete Arbeit, die Workshops, die wir mit Experten und Jugendlichen durchgeführt haben, um das PID zu evaluieren und mitzugestalten, wo wir jetzt stehen und was wir in den kommenden Monaten planen.',
-          contactUs: 'Kontaktieren Sie uns!',
-          contactSubtitle: 'Wir freuen uns immer über Kontakt',
+          contactUs: '  Schreib uns!',
+          contactSubtitle: 'Wir freuen uns immer über neue, interessierte Kontakte.',
           emailAddress: 'E-Mail-Adresse',
           phoneNumber: 'Telefonnummer',
           assistanceHours: 'Assistenzzeiten: Montag - Freitag 6 bis 20 Uhr EST'
