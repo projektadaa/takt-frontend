@@ -14,7 +14,7 @@ export default defineI18nConfig(() => ({
         Games: "Games",
         Location: "Location",
         Projects: "Projects",
-
+        Where: "Where?",
         //INDEX PAGE
         index: {
           headlinePrimary: "Aachen's Going",
@@ -146,6 +146,7 @@ export default defineI18nConfig(() => ({
         Location: "Standort",
         Projects: "Projekte",
         yourVoiceMatters: "Your Voice Matters",
+        Where: "Wo?",
 
         //INDEX PAGE
         index: {

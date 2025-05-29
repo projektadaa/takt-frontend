@@ -88,7 +88,8 @@ export default {
   setup() {
     const { locale, setLocale, t } = useI18n()
     const showLanguages = ref(false)
-
+     const panelStore = usePanelStore()
+    const {  loadLocation } = panelStore
     const changeLanguage = (lang) => {
       setLocale(lang)
       showLanguages.value = false
@@ -98,6 +99,7 @@ export default {
       locale,
       showLanguages,
       changeLanguage,
+      loadLocation,
       t
     }
   },
@@ -201,6 +203,7 @@ export default {
   mounted() {
     // Start the idle timer when component is mounted
     this.resetIdleTimer();
+    this.loadLocation()
     
     // Update time every minute
     setInterval(this.updateTime, 60000);

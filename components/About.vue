@@ -1,20 +1,20 @@
 <template>
-    <h1 class="text-center mb-10">{{ $t('pageTitles.about') }}</h1>
+    <h1 class="text-center mb-10">{{ aboutUs.title }}</h1>
     <v-row style="max-height:80vh; overflow-y: auto;">
         <v-col  cols="12" lg="10" offset-lg="1" >
         <v-card  class="rounded-xl pa-2">
             <v-card-title>
-                <h3>{{ $t('about.ourPurpose') }}</h3>
+                <h3>{{ aboutUs.our_purpose_title }}</h3>
             </v-card-title>
             <v-card-text>
                 <v-row>
                     <v-col cols="10">
                         <p class>
-                            {{ $t('about.purposeText') }}
+                          {{ aboutUs.our_purpose_description }}
                         </p>
                     </v-col>
                     <v-col cols="2">
-                        <v-img src="https://placehold.co/300x140" width="300px" class="rounded-lg" />
+                        <v-img :src="`https://armn.takt.city/assets/${aboutUs.our_purpose_image}`" width="300px" class="rounded-lg" />
                     </v-col>
                     <!-- <v-col cols="12" class="text-right">
                         <p class="text-right w-100">
@@ -32,12 +32,12 @@
         <v-col  cols="12" lg="5" offset-lg="1"   >
         <v-card class="rounded-xl pa-2">
             <v-card-title>
-                <h3>{{ $t('about.adaaAndTakt') }}</h3>
+                <h3>{{ aboutUs.about_adaa_title }}</h3>
             </v-card-title>
-            <v-card-subtitle>{{ $t('about.adaaSubtitle') }}</v-card-subtitle>
+            <!-- <v-card-subtitle>{{ $t('about.adaaSubtitle') }}</v-card-subtitle> -->
             <v-card-text>
                 <p>
-                    {{ $t('about.adaaText') }}
+                   {{ aboutUs.about_adaa_description }}
                 </p>
             </v-card-text>
             <v-card-title>
@@ -45,13 +45,13 @@
             </v-card-title>
             <v-card-text>
                 <p>
-                    {{ $t('about.taktText') }}
+                    {{ aboutUs.takt_description }}
                 </p>
                 <div class="mt-5 rounded-lg pa-2" style="background-color: #E3E3E3;" >
                     <div class="d-flex align-center">
                         <p class=" w-80" >
-                            <span class="mt-2 text-h5 w-100">{{ $t('about.readMore') }}</span><br>
-                            {{ $t('about.readMoreText') }}
+                            <span class="mt-2 text-h5 w-100">{{ aboutUs.read_more_title }}</span><br>
+                            {{ aboutUs.read_more_description }}
                         </p>
                         <v-img width="115px" src="~/assets/qr_for_ar.jpeg" />
                     </div>
@@ -110,9 +110,8 @@
 
 </style>
 <script setup>
-  const team = [ 
-    {title: "Our Blog!", desc:"Lorem Ipsum!", img:""},
-    {title: "Our Blog!", desc:"Lorem Ipsum!", img:""},
-    {title: "Our Blog!", desc:"Lorem Ipsum!", img:""}
-  ]
+import { usePanelStore } from '~/stores/location';
+const store = usePanelStore()
+const aboutUs = computed(() => store.aboutUs)
+
 </script>  

@@ -104,7 +104,6 @@ export default {
     return { route, router, setLocale, locale, active, loading, panel, loadLocation, showLanguages}
   },
   mounted() {
-    this.loadLocation()
   },
   methods: {
     changeLanguage(lang) { 

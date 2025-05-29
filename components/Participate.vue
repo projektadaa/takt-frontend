@@ -6,14 +6,23 @@
         <v-card class="rounded-xl participate-card" width="100%" @click="openDialog(item)">
           <v-card-title class="participate-title">
             <v-img class="mx-auto rounded-xl mt-2 mb-4" width="100%" cover height="250px"
-              :src="`https://armn.takt.city/assets/${item.image}`" />
+              :src="`https://armn.takt.city/assets/${item.image}`">
+              <template v-slot:placeholder>
+                <div class="d-flex align-center justify-center fill-height">
+                  <v-progress-circular
+                    color="grey-lighten-4"
+                    indeterminate
+                  ></v-progress-circular>
+                </div>
+              </template>
+            </v-img>
             <h4 class="text-truncate-2">{{ item.title }}</h4>
           </v-card-title>
           <v-card-text>
-            <p class="text-truncate">Where? {{ item.location }}</p>
+            <p class="text-truncate">{{$t('Where')}}  {{ item.location }}</p>
             <p class="text-right">
               <v-btn color="#E3E3E3" class="px-2" variant="flat">
-                {{ $t('ShowMore') }}
+                {{ $t('projects.showMore') }}
                 <v-icon size="x-large">mdi-chevron-down</v-icon>
               </v-btn>
             </p>
@@ -31,7 +40,7 @@
     >
         <template #extra-content>
         <AudioPlayer :audio="selectedItem?.audio"></AudioPlayer>
-        <QrCode :qrcode="selectedItem.qrcode"></QrCode>
+        <QrCode :qrcode="selectedItem?.qrcode"></QrCode>
       </template>
   </ProjectDialog>
   </div>
@@ -41,13 +50,16 @@
 import ProjectDialog from './ProjectDialog.vue'
 import { usePanelStore } from '~/stores/location'
 
-const panelStore = usePanelStore()
-const { participate } = panelStore
+const store = usePanelStore()
+const participate = computed(() => store.participate)
+
 
 interface Item {
   id: number
   title: string
-  description: string
+  long_description: string
+  audo: string
+  qrcode: string
   image: string
   location: string
 }

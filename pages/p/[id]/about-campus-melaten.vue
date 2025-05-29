@@ -1,78 +1,69 @@
 <template>
-    <h1 class="text-center mb-5">Kimiko, <b>Campus Melaten</b> And You</h1>
-
-  <v-item-group selected-class="bg-primary" v-model="selectedItem" mandatory="">
-    <v-container>
+  <h1 class="text-center mb-5">{{aboutCampus.title}}</h1>
+     <v-container>
       <v-row>
         <v-col
           cols="12"
         >
+        <v-item-group selected-class="bg-primary" class="d-flex " v-model="selectedItem" mandatory="">
           <v-item v-slot="{ isSelected, toggle }" v-for="n in days"
             :key="n.title">
             <v-card
-              :class="['d-flex flex-column mx-2 rounded-xl', isSelected ? `selected` : `standBy`]"
+              :class="['d-flex justify-center flex-column mx-2 rounded-xl', isSelected ? `selected` : `standBy`]"
               @click="toggle"
               min-width="260px"
+              min-height="75vh"
+              max-height="75vh"
+              elevation="7"
             >
-              <v-card-title class="w-100">
-                <v-img v-if="isSelected" class="mt-2 rounded-lg" :src="n.image" height="200px" min-width="100" cover />
-                <p :class="isSelected ?  `text-h3 text-left mt-2` :  `text-h4 text-center`" class="w-100 ">{{ n.title }}</p>
+              <v-card-title class="w-100 ">
+                <v-img v-if="isSelected" class="mt-2 rounded-lg" :src="`https://armn.takt.city/assets/${n.image}`" height="200px" min-width="100" width="100%" cover>
+                  <template v-slot:placeholder>
+                      <div class="d-flex align-center justify-center fill-height">
+                        <v-progress-circular
+                          color="grey-lighten-4"
+                          indeterminate
+                        ></v-progress-circular>
+                      </div>
+                    </template>
+                </v-img>
+                <p :class="isSelected ? `text-h3 text-left mt-2` : `text-h4 text-center`" class="w-100 font-weight-bold">{{ n.title }}</p>
               </v-card-title>
               <v-card-text v-if="isSelected" class="description-scroll">
                 <p>{{ n.text }}</p>
               </v-card-text>
             </v-card>
           </v-item>
+        </v-item-group>
         </v-col>
       </v-row>
     </v-container>
-  </v-item-group>
 </template>
 
 <script  setup>
-import campusSatelite from '~/assets/campus-satellite.png'
+import { usePanelStore } from '~/stores/location';
+
+const store = usePanelStore()
+const aboutCampus = computed(() => store.aboutCampus)
 const selectedItem = ref(0)
-const days = [ 
+
+
+const days = computed(() => { 
+  return [ 
   {
-    title: "Yesterday", image: campusSatelite,
-    text:`The Kimiko Festival began in 2017 as a small, creative cultural event at the Ludwig Forum für Internationale Kunst in Aachen. 
-            In its early days, the festival combined music, art, and innovation in an intimate setting, attracting a local crowd
-             with a passion for alternative culture and urban creativity. 
-             The focus was not just on entertainment, but also on fostering community, experimentation, and sustainable practices. 
-             This foundation laid the groundwork for its transformation into today's Kimiko - Isle of Campus,
-              a larger festival with a broader reach but still rooted in its original spirit of diversity, openness, 
-              and future-oriented thinking. What Campus Melaten site looked like from 2005 to 2017? 
-              Primarily academic and research-focused. The area housed various institutes and research centers, with limited public
-               or cultural events. The Kimiko Festival, in its initial form, was held at the Ludwig Forum, not yet integrated into 
-               the campus.`
+    title: aboutCampus.value.yesterday_title, image: aboutCampus.value.yesterday_image,
+    text:aboutCampus.value.yesterday_description
     },
       {
-    title: "Today", image: campusSatelite,
-    text:`The Kimiko Festival began in 2017 as a small, creative cultural event at the Ludwig Forum für Internationale Kunst in Aachen. 
-            In its early days, the festival combined music, art, and innovation in an intimate setting, attracting a local crowd
-             with a passion for alternative culture and urban creativity. 
-             The focus was not just on entertainment, but also on fostering community, experimentation, and sustainable practices. 
-             This foundation laid the groundwork for its transformation into today's Kimiko - Isle of Campus,
-              a larger festival with a broader reach but still rooted in its original spirit of diversity, openness, 
-              and future-oriented thinking. What Campus Melaten site looked like from 2005 to 2017? 
-              Primarily academic and research-focused. The area housed various institutes and research centers, with limited public
-               or cultural events. The Kimiko Festival, in its initial form, was held at the Ludwig Forum, not yet integrated into 
-               the campus.`
+    title: aboutCampus.value.today_title, image: aboutCampus.value.today_image,
+    text: aboutCampus.value.today_description
     },
     {
-    title: "Tomorrow", image: campusSatelite,
-    text:`The Kimiko Festival began in 2017 as a small, creative cultural event at the Ludwig Forum für Internationale Kunst in Aachen. 
-            In its early days, the festival combined music, art, and innovation in an intimate setting, attracting a local crowd
-             with a passion for alternative culture and urban creativity. 
-             The focus was not just on entertainment, but also on fostering community, experimentation, and sustainable practices. 
-             This foundation laid the groundwork for its transformation into today's Kimiko - Isle of Campus,
-              a larger festival with a broader reach but still rooted in its original spirit of diversity, openness, 
-              and future-oriented thinking. What Campus Melaten site looked like from 2005 to 2017? 
-              Primarily academic and research-focused. The area housed various institutes and research centers, with limited public
-               or cultural events. The Kimiko Festival, in its initial form, was held at the Ludwig Forum, not yet integrated into 
-               the campus.`
+    title: aboutCampus.value.tomorrow_title, image: aboutCampus.value.tomorrow_image,
+    text: aboutCampus.value.tomorrow_description
     }
   ]
+})
 </script>
 
 <style scoped>
@@ -95,7 +86,7 @@ const days = [
 
 .description-scroll {
   overflow-y: auto;
-  max-height: 200px;
+  max-height: 100%;
   padding-right: 8px;
 }
 

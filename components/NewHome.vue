@@ -1,23 +1,19 @@
 <template>
     <h1 class="text-h4 mb-15 text-dark text-center " >
-        What Could <strong>I</strong> Do To Help My City Become Climate Neutral?
+       {{home.title}}
     </h1>
-    <v-card class="mb-4" rounded="xl">
+    <v-card class="mb-4" style="border-radius:19px" @click="router.push(`/p/current-location/about`)">
         <v-card-text class=" py-0">
             <v-row align="center">
-                <v-col cols="12" md="9">
-                    <h2 class="text-h5 font-weight-bold mb-4">About us</h2>
+                <v-col cols="12" md="9" >
+                    <h2 class="text-h5 font-weight-bold mb-4">{{$t('pageTitles.about')}}</h2>
                     <p class="mb-4">
-                        Aachen aims to become climate neutral — and we all have a role to play.
-                        While sustainability is widely discussed, real action often gets overlooked. This interactive display highlights local
-                        climate-neutral projects and invites you to explore how you can make a difference. If we lead the way, others will be
-                        inspired to follow — and real change becomes possible.
-                    </p>
-                    <p class="mb-4">
-                        Learn more about this prototype, about ADAA and our purpose.
+                        {{home.about_us_description}}
                     </p>
                     <p class="text-right">
-                        <v-btn  color="#e3e3e3" variant="flat" @click="router.push(`/p/current-location/about`)">Learn More</v-btn>
+                        <v-btn  color="#e3e3e3" variant="flat" >      
+                            {{$t('takePart.learnMore')}}
+                        </v-btn>
                     </p>
                 </v-col>
                 <v-col cols="12" md="3" class="text-center">
@@ -36,16 +32,15 @@
     <v-row>
         <!-- Proto-Site Card -->
         <v-col cols="12" sm="6" md="4">
-        <v-card rounded="xl" class="h-100" >
+        <v-card rounded="xl" class="h-100" @click="router.push(`/p/current-location/proto-site`)" >
             <v-card-text >
-            <h3 class="text-h5 font-weight-bold mb-2">Proto-Site</h3>
+            <h3 class="text-h5 font-weight-bold mb-2">{{$t('pageTitles.protoSite')}}</h3>
             <p class="mb-1">
-                Festival vibes meet future ideas.
-                This site is a prototype for change - explore its story
+                {{home.proposite_description}}
             </p>
             <p class="text-right">
-                <v-btn @click="router.push(`/p/current-location/proto-site`)" color="#e3e3e3" variant="flat" >
-                    Learn More
+                <v-btn  color="#e3e3e3" variant="flat" >
+                    {{$t('takePart.learnMore')}}
                 </v-btn>
             </p>
             
@@ -64,16 +59,15 @@
 
         <!-- Take Part Card -->
         <v-col cols="12" sm="6" md="4">
-        <v-card rounded="xl" class="h-100">
+        <v-card rounded="xl" class="h-100"  @click="router.push(`/p/current-location/take-part`)">
             <v-card-text>
-            <h3 class="text-h5 font-weight-bold mb-2">Take Part</h3>
+            <h3 class="text-h5 font-weight-bold mb-2">{{$t('pageTitles.takePart')}}</h3>
             <p class="mb-1">
-                Get involved in Aachen's journey —
-                and tell us about Kimiko!
+                {{home.takepart_description}}
             </p>
             <p class="text-right">
-                <v-btn @click="router.push(`/p/current-location/take-part`)" color="#e3e3e3" variant="flat" >
-                    Learn More
+                <v-btn color="#e3e3e3" variant="flat" >
+                    {{$t('takePart.learnMore')}}
                 </v-btn>
             </p>
             <div class="text-center mt-6">
@@ -89,17 +83,17 @@
 
         <!-- Projects Card -->
         <v-col cols="12" sm="6" md="4">
-        <v-card rounded="xl" class="h-100">
+        <v-card rounded="xl"  @click="router.push(`/p/current-location/projects`)">
             <v-card-text>
-            <h3 class="text-h5 font-weight-bold mb-2">Projects</h3>
+            <h3 class="text-h5 font-weight-bold mb-2">{{$t('pageTitles.projects')}}</h3>
             <p class="mb-1">
-                Aachen is acting on climate —
-                explore the projects leading
-                change.
+                                {{home.projects_description}}
+
             </p>
             <p class="text-right">
-                <v-btn @click="router.push(`/p/current-location/projects`)" color="#e3e3e3" variant="flat" >
-                    Learn More
+                <v-btn  color="#e3e3e3" variant="flat" >
+                                      {{$t('takePart.learnMore')}}
+
                 </v-btn>
             </p>
             <div class="text-center mt-6">
@@ -143,5 +137,8 @@
     </v-row>
 </template>
 <script setup>
+import { usePanelStore } from '~/stores/location';
 const router = useRouter()
+const store = usePanelStore()
+const home = computed(() => store.home)
 </script>

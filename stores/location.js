@@ -31,7 +31,12 @@ export const usePanelStore = defineStore('panel', () => {
     return lang
   })
   const aboutCampus = computed(() => { 
-    const lang = pages.value.aboutCampus.translations?.find((el) => el.languages_code === locale.value)
+    const lang = { 
+      yesterday_image: pages.value.aboutCampus.yesterday_image,
+      today_image: pages.value.aboutCampus.today_image,
+      tomorrow_image: pages.value.aboutCampus.tomorrow_image,
+      ...pages.value.aboutCampus.translations?.find((el) => el.languages_code === locale.value)
+    }
     return lang
   })
   const home = computed(() => { 
@@ -147,7 +152,7 @@ export const usePanelStore = defineStore('panel', () => {
   const loadAboutCampus = async () => {
     try {
       const { data } = await $fetch(
-        'https://armn.takt.city/items/about_campus',
+        'https://armn.takt.city/items/about_campus?fields=*,translations.*',
         {
           headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
         })
@@ -161,7 +166,7 @@ export const usePanelStore = defineStore('panel', () => {
   const loadAboutUs = async () => {
   try {
     const { data } = await $fetch(
-      'https://armn.takt.city/items/about_us',
+      'https://armn.takt.city/items/about_us?fields=*,translations.*',
       {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
@@ -175,7 +180,7 @@ export const usePanelStore = defineStore('panel', () => {
 const loadHome = async () => {
   try {
     const { data } = await $fetch(
-      'https://armn.takt.city/items/home',
+      'https://armn.takt.city/items/home?fields=*,translations.*',
       {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
@@ -217,7 +222,7 @@ const loadKimikoLocations = async () => {
 const loadProtoSite = async () => {
   try {
     const { data } = await $fetch(
-      'https://armn.takt.city/items/proto_site',
+      'https://armn.takt.city/items/proto_site?fields=*,translations.*',
       {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
@@ -231,7 +236,7 @@ const loadProtoSite = async () => {
 const loadTakePart = async () => {
   try {
     const { data } = await $fetch(
-      'https://armn.takt.city/items/take_part',
+      'https://armn.takt.city/items/take_part?fields=*,translations.*',
       {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })

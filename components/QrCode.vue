@@ -7,7 +7,16 @@
     </template>
     <v-list density="compact" style="border-radius:19px" class="mb-2">
       <v-list-item>
-        <v-img :src="`https://armn.takt.city/assets/${props.qrcode}`" width="250px" height="250px" />
+        <v-img :src="`https://armn.takt.city/assets/${props.qrcode}`" width="250px" height="250px">
+          <template v-slot:placeholder>
+            <div class="d-flex align-center justify-center fill-height">
+              <v-progress-circular
+                color="grey-lighten-4"
+                indeterminate
+              ></v-progress-circular>
+            </div>
+          </template>
+        </v-img>
       </v-list-item>
     </v-list>
   </v-menu>
