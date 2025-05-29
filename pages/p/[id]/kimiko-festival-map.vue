@@ -12,7 +12,7 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="9" style="background-color:white;" class="rounded-xl">
-                            <v-img contain  class="my-10" height="510px" src="~/assets/kimiko-festival.jpg">
+                            <v-img contain  class="my-10" height="510px" src="~/assets/kimiko-map.png">
                                 <v-expansion-panels class="w-25" >
                                     <v-expansion-panel style="background: transparent; left:210px; top:250px;" elevation="0" :v-slot:default="{ isSelected }" >
                                         <v-expansion-panel-title :collapse-icon="``" :expand-icon="``">

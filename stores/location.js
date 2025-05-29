@@ -88,7 +88,7 @@ export const usePanelStore = defineStore('panel', () => {
           headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
         }
       )
-      
+      loadPages()
       if (data[0]) panel.value = data[0]
     } catch (error) {
       console.error('Error loading location data:', error)
@@ -96,7 +96,18 @@ export const usePanelStore = defineStore('panel', () => {
       setTimeout(() => { loading.value = false }, 3000)
     }
   }
-
+  const loadPages = async () => {
+    try {
+      const { data } = await $fetch(
+        'https://armn.takt.city/items/about_campus',
+        {
+          headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        })
+      }
+    catch (error) {
+      console.error('Error loading location data:', error)
+    } 
+  }
   return {
     loading,
     panel,

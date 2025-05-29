@@ -30,6 +30,7 @@
     >
       <template #extra-content>
         <AudioPlayer :audio="projectSelected?.audio"></AudioPlayer>
+        <QrCode :qrcode="projectSelected.qrcode"></QrCode>
       </template>
     </ProjectDialog>
 </template>
@@ -89,7 +90,7 @@ p {
 <script setup>
 import { usePanelStore } from '~/stores/location';
 import ProjectDialog from './ProjectDialog.vue'
-
+import QrCode from "./QrCode.vue"
 const panelStore = usePanelStore()
 const showProjectDetail = ref(false)
 const selectedIndex = ref(0)

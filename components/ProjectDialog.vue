@@ -14,7 +14,7 @@
               <h3 class="w-100 mt-2">{{ title }}</h3>
               <h5>{{ subtitle }}</h5>
             </v-col>
-            <v-col cols="5">
+            <v-col cols="5" class="text-right">
               <slot name="extra-content"></slot>
             </v-col>
           </v-row>
