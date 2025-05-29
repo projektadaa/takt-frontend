@@ -17,10 +17,41 @@ export const usePanelStore = defineStore('panel', () => {
     questions: [], 
     translations: []
   })
-  const aboutUs = ref({})
-  const aboutCampus = ({})
-  const home = ref({})
-  
+  const pages = ref({ 
+    aboutUs: { },
+    aboutCampus: {},
+    home: {},
+    kimikoFestival: {title:""},
+    kimikoLocations: [],
+    protoSite: {},
+    takePart: {}
+  })
+  const aboutUs = computed(() => { 
+    const lang = pages.value.aboutUs.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+  const aboutCampus = computed(() => { 
+    const lang = pages.value.aboutCampus.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+  const home = computed(() => { 
+    const lang = pages.value.home.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+  const kimikoFestival = computed(() => { 
+    const { locale } = useI18n()
+    const lang = pages.value.kimikoFestival.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+  const protoSite = computed(() => { 
+    const lang = pages.value.protoSite.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+  const takePart = computed(() => { 
+    const lang = pages.value.takePart.translations?.find((el) => el.languages_code === locale.value)
+    return lang
+  })
+
   const description = computed(() => { 
     window.console.log(locale.value)
   
@@ -39,6 +70,14 @@ export const usePanelStore = defineStore('panel', () => {
       }
     })
     return games
+  })
+
+  const kimikoLocations = computed(() => { 
+    const kimikoLocations = pages.value.kimikoLocations.map((el) => {
+      return{ color:el.color, position:el.position, ...el.translations.find(e => locale.value.indexOf(e.languages_code) > -1) }
+    })
+    console.log(kimikoLocations)
+    return kimikoLocations
   })
 
   const projects = computed(() => { 
@@ -91,6 +130,13 @@ export const usePanelStore = defineStore('panel', () => {
         }
       )
       // loadPages()
+      loadAboutUs()
+      loadAboutCampus()
+      loadProtoSite()
+      loadHome()
+      loadTakePart()
+      loadKimikoLocations()
+      loadKimikoFestival()
       if (data[0]) panel.value = data[0]
     } catch (error) {
       console.error('Error loading location data:', error)
@@ -106,7 +152,7 @@ export const usePanelStore = defineStore('panel', () => {
           headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
         })
         console.log(data)
-        aboutCampus.value = data
+        pages.value.aboutCampus = data
       }
     catch (error) {
       console.error('Error loading location data:', error)
@@ -120,7 +166,7 @@ export const usePanelStore = defineStore('panel', () => {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
     console.log(data)
-    aboutUs.value = data
+    pages.value.aboutUs = data
   } catch (error) {
     console.error('Error loading about us data:', error)
   }
@@ -134,7 +180,7 @@ const loadHome = async () => {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
     console.log(data)
-    home.value = data
+    pages.value.home = data
   } catch (error) {
     console.error('Error loading home data:', error)
   }
@@ -143,12 +189,26 @@ const loadHome = async () => {
 const loadKimikoFestival = async () => {
   try {
     const { data } = await $fetch(
-      'https://armn.takt.city/items/kimiko_festival',
+      'https://armn.takt.city/items/kimiko_festival?fields=*,translations.*',
       {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
     console.log(data)
-    kimikoFestival.value = data
+    pages.value.kimikoFestival = data
+  } catch (error) {
+    console.error('Error loading kimiko festival data:', error)
+  }
+}
+const loadKimikoLocations = async () => {
+  try {
+    const { data } = await $fetch(
+      'https://armn.takt.city/items/kimiko_locations?filter[status][_eq]=published&fields=*,translations.*',
+      {
+        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      })
+    pages.value.kimikoLocations = data
+    console.log(pages.value.kimikoLocations)
+
   } catch (error) {
     console.error('Error loading kimiko festival data:', error)
   }
@@ -162,7 +222,7 @@ const loadProtoSite = async () => {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
     console.log(data)
-    protoSite.value = data
+    pages.value.protoSite = data
   } catch (error) {
     console.error('Error loading proto site data:', error)
   }
@@ -176,7 +236,7 @@ const loadTakePart = async () => {
         headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
       })
     console.log(data)
-    takePart.value = data
+    pages.value.takePart = data
   } catch (error) {
     console.error('Error loading take part data:', error)
   }
@@ -189,6 +249,13 @@ const loadTakePart = async () => {
     projects,
     participate,
     questions,
+    aboutUs,
+    aboutCampus,
+    home,
+    kimikoFestival,
+    kimikoLocations,
+    protoSite,
+    takePart,
     loadLocation
   }
 })
