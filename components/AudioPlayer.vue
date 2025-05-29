@@ -43,7 +43,7 @@
             icon="mdi-minus"
             class="my-0"
             variant="text"
-            @click="currentVolume= currentVolume-.1"
+            @click="currentVolume= currentVolume-.1; changeVolume()"
           ></v-btn>
         </template>
 
@@ -51,7 +51,7 @@
           <v-btn
             color="#101010"
             icon="mdi-plus"
-            @click="currentVolume= currentVolume+.1"
+            @click="currentVolume= currentVolume+.1; changeVolume()"
             class="my-0"
             variant="text"
           ></v-btn>
@@ -108,12 +108,11 @@ const speedLabels = ref({
   1.5: "1.5 x",
   2: "2 x"
 })
-const volumeLabels = ref({
-  0: "-",
-  1: "+"
-})
+
 const changeVolume = () => {
-  player.value.volume = currentSpeed.value;
+  if (currentVolume.value > 1) { currentVolume.value = 1}
+  if (currentVolume.value <= 0) { currentVolume.value = 0}
+  player.value.volume = currentVolume.value;
 }
 const changeSpeed = () => {
   player.value.playbackRate = currentSpeed.value;
