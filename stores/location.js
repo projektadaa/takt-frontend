@@ -27,7 +27,12 @@ export const usePanelStore = defineStore('panel', () => {
     takePart: {}
   })
   const aboutUs = computed(() => { 
-    const lang = pages.value.aboutUs.translations?.find((el) => el.languages_code === locale.value)
+    const lang = {
+      our_purpose_image: pages.value.aboutUs.our_purpose_image,
+      read_more_qrcode: pages.value.aboutUs.read_more_qrcode,
+      ...pages.value.aboutUs.translations?.find((el) => el.languages_code === locale.value)
+    }
+
     return lang
   })
   const aboutCampus = computed(() => { 

@@ -1,5 +1,5 @@
 <template>
-    <h1 class="text-h4 mb-15 text-dark text-center " >
+    <h1 class="text-h4 mb-15 text-dark text-center " style="font-weight:bold;" >
        {{home.title}}
     </h1>
     <v-card class="mb-4" style="border-radius:19px" @click="router.push(`/p/current-location/about`)">
@@ -10,8 +10,8 @@
                     <p class="mb-4">
                         {{home.about_us_description}}
                     </p>
-                    <p class="text-right">
-                        <v-btn  color="#e3e3e3" variant="flat" >      
+                    <p class="text-right mb-3">
+                        <v-btn  color="#e3e3e3" variant="flat">      
                             {{$t('takePart.learnMore')}}
                         </v-btn>
                     </p>
@@ -38,21 +38,19 @@
             <p class="mb-1">
                 {{home.proposite_description}}
             </p>
-            <p class="text-right">
+            <div class="text-center mt-6">
+                <v-img
+                    src="~/assets/Address-cuate-2.png"
+                    alt="Proto-Site illustration"
+                    class="rounded-lg"
+                    height="220px"
+                />
+            </div>
+            <p class="text-right readMore">
                 <v-btn  color="#e3e3e3" variant="flat" >
                     {{$t('takePart.learnMore')}}
                 </v-btn>
             </p>
-            
-            <div class="text-center mt-6">
-                <v-img
-                    src="~/assets/Address-cuate-2.png"
-                alt="Proto-Site illustration"
-                class="rounded-lg"
-                height="220px"
-
-                />
-            </div>
             </v-card-text>
         </v-card>
         </v-col>
@@ -65,11 +63,7 @@
             <p class="mb-1">
                 {{home.takepart_description}}
             </p>
-            <p class="text-right">
-                <v-btn color="#e3e3e3" variant="flat" >
-                    {{$t('takePart.learnMore')}}
-                </v-btn>
-            </p>
+         
             <div class="text-center mt-6">
                 <v-img
                 src="~/assets/Team goals-cuate-2.png"
@@ -77,6 +71,11 @@
                 height="240px"
                 />
             </div>
+            <p class="text-right readMore">
+                <v-btn color="#e3e3e3" variant="flat" >
+                    {{$t('takePart.learnMore')}}
+                </v-btn>
+            </p>
             </v-card-text>
         </v-card>
         </v-col>
@@ -87,15 +86,9 @@
             <v-card-text>
             <h3 class="text-h5 font-weight-bold mb-2">{{$t('pageTitles.projects')}}</h3>
             <p class="mb-1">
-                                {{home.projects_description}}
-
+                {{home.projects_description}}
             </p>
-            <p class="text-right">
-                <v-btn  color="#e3e3e3" variant="flat" >
-                                      {{$t('takePart.learnMore')}}
-
-                </v-btn>
-            </p>
+ 
             <div class="text-center mt-6">
                 <v-img
                 src="~/assets/Organizing projects-cuate-2.png"
@@ -104,6 +97,11 @@
 
                 />
             </div>
+            <p class="text-right readMore">
+                <v-btn  color="#e3e3e3" variant="flat" >
+                    {{$t('takePart.learnMore')}}
+                </v-btn>
+            </p>
             </v-card-text>
         </v-card>
         </v-col>
@@ -136,6 +134,13 @@
         </v-col> -->
     </v-row>
 </template>
+<style>
+.readMore { 
+    position:absolute;
+    bottom:15px;
+    right:15px;
+}
+</style>
 <script setup>
 import { usePanelStore } from '~/stores/location';
 const router = useRouter()

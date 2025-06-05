@@ -10,10 +10,10 @@
             <v-card-text>
                 <p class>{{ $t('protoSite.kimikoDescription') }}</p>
                 <v-img width="80%" class="mx-auto" src="~/assets/Location search-pana11.png" ></v-img>
-                <p class="text-right">
+                <p class="text-right readMore">
                     <v-btn color="#E3E3E3" variant="flat" >
-                    {{ $t('protoSite.learnMore') }}
-                </v-btn>
+                        {{ $t('protoSite.learnMore') }}
+                    </v-btn>
                 </p>
             </v-card-text>
         </v-card>
@@ -27,7 +27,7 @@
             <v-card-text>
                 <p class>{{ protoSite.about_campus_description }}</p>
                 <v-img  width="80%" class="mx-auto" src="~/assets/Address-cuate-2.png" ></v-img>
-                <p class="text-right">
+                <p class="text-right readMore">
                     <v-btn  color="#E3E3E3"variant="flat" >
                     {{ $t('protoSite.learnMore') }}
                 </v-btn>
@@ -38,7 +38,11 @@
     </v-row>
 </template>
 <style scoped>
-
+.readMore { 
+    position:absolute;
+    bottom:15px;
+    right:15px;
+}
 </style>
 <script setup>
 import { usePanelStore } from '~/stores/location';

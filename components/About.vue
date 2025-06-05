@@ -53,7 +53,7 @@
                             <span class="mt-2 text-h5 w-100">{{ aboutUs.read_more_title }}</span><br>
                             {{ aboutUs.read_more_description }}
                         </p>
-                        <v-img width="115px" src="~/assets/qr_for_ar.jpeg" />
+                        <v-img  width="115px" min-height="115px" :src="`https://armn.takt.city/assets/${aboutUs.read_more_qrcode}`" />
                     </div>
                 </div>
             </v-card-text>
