@@ -1,11 +1,11 @@
 async function getLocations() {
   const response = await fetch("https://armn.takt.city/items/locations?fields=id,title,url",
     {
-      headers: new Headers({'Authorization':  "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+      headers: new Headers({'Authorization':  "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
     });
     const locations = await response.json()
   // const pattern = /[\p{P}\p{Z}]+/gu;
-// console.log(locations.data)
+console.log(locations)
     return locations.data.map(l => `/p/${l.url}`)
 
   // return response.data.data.map((article) => {

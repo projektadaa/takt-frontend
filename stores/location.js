@@ -136,7 +136,7 @@ export const usePanelStore = defineStore('panel', () => {
       const { data } = await $fetch(
         'https://armn.takt.city/items/locations?fields='+ fields +'&filter[url][_eq]='+ url,
         {
-          headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+          headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
         }
       )
       // loadPages()
@@ -159,7 +159,7 @@ export const usePanelStore = defineStore('panel', () => {
       const { data } = await $fetch(
         'https://armn.takt.city/items/about_campus?fields=*,translations.*',
         {
-          headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+          headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
         })
         console.log(data)
         pages.value.aboutCampus = data
@@ -173,7 +173,7 @@ export const usePanelStore = defineStore('panel', () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/about_us?fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     console.log(data)
     pages.value.aboutUs = data
@@ -187,7 +187,7 @@ const loadHome = async () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/home?fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     console.log(data)
     pages.value.home = data
@@ -201,7 +201,7 @@ const loadKimikoFestival = async () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/kimiko_festival?fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     console.log(data)
     pages.value.kimikoFestival = data
@@ -214,7 +214,7 @@ const loadKimikoLocations = async () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/kimiko_locations?filter[status][_eq]=published&fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     pages.value.kimikoLocations = data
     console.log(pages.value.kimikoLocations)
@@ -229,7 +229,7 @@ const loadProtoSite = async () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/proto_site?fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     console.log(data)
     pages.value.protoSite = data
@@ -243,7 +243,7 @@ const loadTakePart = async () => {
     const { data } = await $fetch(
       'https://armn.takt.city/items/take_part?fields=*,translations.*',
       {
-        headers: new Headers({'Authorization': "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
+        headers: new Headers({'Authorization': "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ"})
       })
     console.log(data)
     pages.value.takePart = data

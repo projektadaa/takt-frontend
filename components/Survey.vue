@@ -231,18 +231,18 @@ const selectedAge = ref(null)
 const selectedGender = ref(null)
     // Get the store instance
 const panelStore = usePanelStore()
-
+// const router = useRouter()
 const { questions } = panelStore
 const answers = ref([])
 const choiceAnswer = (answer) => { 
-    console.log(answer)
-    answers.value.push({
-        answer_id: answer.id,
-        question_id: questions[model.value-3].id
-    })
+    answers.value.push({survey_analytics_id: "+", answers_id: { id: answer.id}})
    // registerVote(answer)
     // rotateAachen(90)
     model.value++
+    console.log(model.value)
+    console.log(questions.length)
+    
+    if (model.value-3 == questions.length) registerVote()
 } 
 const resetSurvey = () => { 
     answers.value = []
@@ -250,24 +250,26 @@ const resetSurvey = () => {
     selectedAge.value = null
     selectedGender.value = null
 }
-const finishSurvey = () => {
+const finishSurvey =  async () => {
+    await registerVote()
     // Aqui você pode adicionar lógica para salvar as respostas se necessário
     resetSurvey()
     model.value = questions.length + 3 // Move para a tela de agradecimento
 }
-const registerVote = async (answer) => { 
+const registerVote = async () => { 
     await $fetch(
-        'https://armn.takt.city/items/votes',
-        {
+        'https://armn.takt.city/items/survey_analytics', {
             method: 'POST',
-            body: { answer: answer},
-
-            headers: new Headers({'Authorization':  "Bearer j04rZ3-gVM-SyJlK-iAE1MH5HDbovh1u"})
-        })
-        // console.log(data)
+            headers: new Headers({'Authorization':  "Bearer Rd1ri8Zu4JSTlkgjJ7SWSpFPEQ", "Content-Type": "application/json"}),
+            body: JSON.stringify( { 
+                status: "published",
+                age: selectedAge.value,
+                gender: selectedGender.value,
+                answers: {create:answers.value, delete:[] , update:[]}
+            }),
+    })
+    // router.push("/p/current-location")
+    // console.log(data)
 }
-
-
-
 
 </script>
