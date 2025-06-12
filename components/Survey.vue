@@ -235,12 +235,12 @@ const panelStore = usePanelStore()
 const { questions } = panelStore
 const answers = ref([])
 const choiceAnswer = (answer) => { 
-    answers.value.push({survey_analytics_id: "+", answers_id: { id: answer.id}})
-   // registerVote(answer)
+    answers.value.push({survey_analytics_id: "+", answers_id: { id: answer.answers_id}})
+//    registerVote(answer)
+// console.log(answer)
     // rotateAachen(90)
     model.value++
-    console.log(model.value)
-    console.log(questions.length)
+
     
     if (model.value-3 == questions.length) registerVote()
 } 
