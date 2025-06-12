@@ -99,6 +99,7 @@ async function exportCSV() {
 
     return { 
         id: e.id,
+        date_created: e.date_created,
         age: e.age,
         gender: e.gender,
         ...questionAnswerObject
